@@ -70,13 +70,13 @@ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":
 var SHOP={
   email:"romain.malet@gmail.com",
   tirages:[
-    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)",  prix:69, w:210,h:297,marge:15, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
-    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)",  prix:90, w:297,h:420,marge:30, lien:""},
-    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)",  prix:139, w:420,h:594,marge:30, lien:""}
+    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)", court:"A4 · 21 × 29,7 cm",  prix:69, w:210,h:297,marge:15, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
+    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)", court:"A3 · 29,7 × 42 cm",  prix:90, w:297,h:420,marge:30, lien:""},
+    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:30, lien:""}
   ],
   numerique:[
-    {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", prix:25, lien:""},
-    {id:"pro",  type:"numerique", label:"Fichier HD — usage commercial", prix:null, depuis:60}
+    {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", court:"HD · personnel", prix:25, lien:""},
+    {id:"pro",  type:"numerique", label:"Fichier HD — usage commercial", court:"HD · commercial", prix:null, depuis:60}
   ]
 };
 /* ======================================================================= */
@@ -172,7 +172,7 @@ function card(photo,opts,kind,desc){
   c.innerHTML='<div class="im"><div class="fr"><img alt="" loading="lazy"></div></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button><button type="button" class="by"></button></span></div></div>';
   c.querySelector("img").src=photo.src;c.querySelector("img").alt=photo.t;c.querySelector("h3").textContent=photo.t;if(desc)c.querySelector(".ds").textContent=desc;
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
-  if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
+  if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.court||o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
   function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="sur devis";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
   function ub(){var n=CART.reduce(function(s,i){return s+(i.photo===photo.id?i.qty:0)},0);ad.innerHTML=BAG+(n?'<i class="n">'+n+'</i>':'')}
