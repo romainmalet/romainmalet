@@ -70,9 +70,9 @@ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":
 var SHOP={
   email:"romain.malet@gmail.com",
   tirages:[
-    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)", court:"A4 · 21 × 29,7 cm",  prix:69, w:210,h:297,marge:15, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
-    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)", court:"A3 · 29,7 × 42 cm",  prix:90, w:297,h:420,marge:30, lien:""},
-    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:30, lien:""}
+    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)", court:"A4 · 21 × 29,7 cm",  prix:69, w:210,h:297,marge:20,min:3000, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
+    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)", court:"A3 · 29,7 × 42 cm",  prix:90, w:297,h:420,marge:25,min:4300, lien:""},
+    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:35,min:4500, lien:""}
   ],
   numerique:[
     {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", court:"HD · personnel", prix:25, lien:""},
@@ -85,7 +85,7 @@ function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").
 function eur(p){return p==null?"Sur devis":(p%1?p.toFixed(2).replace(".",","):p)+" €"}
 function ptxt(o){return o.prix==null?(o.depuis?"À partir de "+eur(o.depuis):"Sur devis"):eur(o.prix)}
 function mat(o,ar){if(!o||!o.marge)return null;var sw=ar>=1?o.h:o.w,r=o.marge/sw;return{p:r*100,k:2*r+(1-2*r)/ar}}
-function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{id:slug(a.dataset.t),t:a.dataset.t,src:a.querySelector("img").src,nw:+a.querySelector("img").getAttribute("width")||99999,ar:(+a.querySelector("img").getAttribute("width")||3)/(+a.querySelector("img").getAttribute("height")||2)}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i})}
+function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{id:slug(a.dataset.t),px:+a.dataset.px||0,t:a.dataset.t,src:a.querySelector("img").src,nw:+a.querySelector("img").getAttribute("width")||99999,ar:(+a.querySelector("img").getAttribute("width")||3)/(+a.querySelector("img").getAttribute("height")||2)}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i})}
 var stripeP=null,ckout=null;
 function closePay(){var m=document.getElementById("pay");if(m)m.classList.remove("on");document.body.style.overflow="";if(ckout){try{ckout.destroy()}catch(x){}ckout=null}var e=document.getElementById("payc");if(e)e.innerHTML=""}
 function payModal(){var m=document.getElementById("pay");if(m)return m;m=document.createElement("div");m.id="pay";m.innerHTML='<div class="pb"><button type="button" class="px" aria-label="Fermer">×</button><div id="payc"></div></div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)closePay()});m.querySelector(".px").onclick=closePay;document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay()});return m}
@@ -185,7 +185,7 @@ function card(photo,opts,kind,desc){
 }
 function render(){
   v.innerHTML="";var g=document.createElement("div");g.className="pg";var P=photos();
-  P.forEach(function(p){g.appendChild(card(p,SHOP.tirages.concat(SHOP.numerique),"tirage"))});
+  P.forEach(function(p){var T=SHOP.tirages.filter(function(t){return p.px>=t.min});if(!T.length)return;g.appendChild(card(p,T.concat(SHOP.numerique),"tirage"))});
   v.appendChild(g);
 }
 function open(focusId){

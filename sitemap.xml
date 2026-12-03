@@ -1,22 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/image/1.1">
 <url><loc>https://romainmalet.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority>
-<image:image><image:loc>https://romainmalet.com/assets/img/lever-de-soleil-les-angles.jpg</image:loc><image:title>Lever de soleil, Les Angles</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/bec-croise-des-sapins-sous-la-neige.jpg</image:loc><image:title>Bec-croisé des sapins sous la neige</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/lynx-boreal.jpg</image:loc><image:title>Lynx boréal</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/circaete-jean-le-blanc.jpg</image:loc><image:title>Circaète Jean-le-Blanc</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/biche-dans-les-genets.jpg</image:loc><image:title>Biche dans les genêts</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/tempete-de-neige-chemin-du-soula.jpg</image:loc><image:title>Tempête de neige, chemin du Soula</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/mesange-noire-en-vol.jpg</image:loc><image:title>Mésange noire en vol</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/cerfs-dans-la-brume.jpg</image:loc><image:title>Cerfs dans la brume</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/lune-les-angles.jpg</image:loc><image:title>Lune, Les Angles</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/horizon.jpg</image:loc><image:title>Horizon</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/bec-croise-au-sommet.jpg</image:loc><image:title>Bec-croisé au sommet</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/jeune-cerf.jpg</image:loc><image:title>Jeune cerf</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/coucher-de-soleil-sur-la-cote.jpg</image:loc><image:title>Coucher de soleil sur la côte</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-au-lever-du-jour.jpg</image:loc><image:title>Barcelone au lever du jour</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/chevreuil-au-crepuscule.jpg</image:loc><image:title>Chevreuil au crépuscule</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/pyrenees-heure-bleue.jpg</image:loc><image:title>Pyrénées, heure bleue</image:title></image:image>
-<image:image><image:loc>https://romainmalet.com/assets/img/croissant-de-lune.jpg</image:loc><image:title>Croissant de lune</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/pic-du-madres-coucher-de-soleil-rose-pyrenees-orientales.jpg</image:loc><image:title>Pic du Madrès, coucher de soleil rose</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/cerf-dans-la-foret-vallee-de-la-lladure.jpg</image:loc><image:title>Cerf dans la forêt, vallée de la Lladure</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lac-des-bouillouses-brouillard-hivernal.jpg</image:loc><image:title>Lac des Bouillouses, brouillard hivernal</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chevrette-dans-les-herbes-hautes-portrait.jpg</image:loc><image:title>Chevrette dans les herbes hautes</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/voie-lactee-ciel-etoile-les-angles-pyrenees-orientales.jpg</image:loc><image:title>Voie lactée, Les Angles</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/cambre-d-aze-lever-de-soleil-ciel-rouge-pyrenees-orientales.jpg</image:loc><image:title>Cambre d&#x27;Aze, lever de soleil rouge</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chevreuil-male-lisiere-foret-pyrenees-orientales.jpg</image:loc><image:title>Chevreuil mâle en lisière de forêt</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/flamant-rose-en-vol-coucher-de-soleil-etang.jpg</image:loc><image:title>Flamant rose en vol, coucher de soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/foret-enneigee-capcir-vue-sur-le-cambre-d-aze-dans-la-brume.jpg</image:loc><image:title>Forêt enneigée du Capcir, Cambre d&#x27;Aze dans la brume</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-lever-de-soleil-torre-glories-format-portrait.jpg</image:loc><image:title>Barcelone, lever de soleil sur la Torre Glòries</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/jeune-cerf-elaphe-portrait-foret-pyrenees-orientales.jpg</image:loc><image:title>Jeune cerf élaphe, portrait en forêt</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chapelle-romane-la-llagonne-montagnes-enneigees.jpg</image:loc><image:title>Chapelle romane de La Llagonne</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/voie-lactee-format-portrait-horizon-orange.jpg</image:loc><image:title>Voie lactée, horizon orange</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/port-de-plaisance-mats-de-voiliers-coucher-de-soleil-rouge.jpg</image:loc><image:title>Port de plaisance, mâts de voiliers au coucher du soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/refuge-des-bouillouses-dans-la-brume.jpg</image:loc><image:title>Refuge des Bouillouses dans la brume</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lac-de-matemale-coucher-de-soleil-capcir.jpg</image:loc><image:title>Lac de Matemale, coucher de soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/les-angles-lever-de-soleil-sur-la-crete.jpg</image:loc><image:title>Les Angles, lever de soleil sur la crête</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/goeland-leucophee-en-vol-au-dessus-de-l-eau.jpg</image:loc><image:title>Goéland leucophée en vol</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/cerdagne-aube-rose-sur-les-pyrenees.jpg</image:loc><image:title>Cerdagne, aube rose sur les Pyrénées</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chemin-du-soula-les-angles-tempete-de-neige.jpg</image:loc><image:title>Chemin du Soula, tempête de neige</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/bages-village-et-massif-du-canigou-enneige.jpg</image:loc><image:title>Bages et le massif du Canigou enneigé</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/envol-de-flamants-roses-sur-l-eau.jpg</image:loc><image:title>Envol de flamants roses</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/deux-flamants-roses-lumiere-doree-portrait.jpg</image:loc><image:title>Deux flamants roses en lumière dorée</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-skyline-lever-de-soleil-panorama.jpg</image:loc><image:title>Barcelone, skyline au lever du soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lac-des-bouillouses-pose-longue-nuages.jpg</image:loc><image:title>Lac des Bouillouses, pose longue et nuages</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/bec-croise-des-sapins-sur-cime-de-pin-les-angles.jpg</image:loc><image:title>Bec-croisé des sapins sur une cime de pin</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lynx-portrait-ambiance-sombre.jpg</image:loc><image:title>Lynx, portrait en ambiance sombre</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/groupe-de-cervides-en-marche-lumiere-hivernale.jpg</image:loc><image:title>Groupe de cervidés en marche, lumière hivernale</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/ibiza-portinatx-ciel-rose-phare-crepuscule.jpg</image:loc><image:title>Ibiza, Portinatx, ciel rose et phare</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/ibiza-portinatx-coucher-de-soleil-falaises-mer.jpg</image:loc><image:title>Ibiza, Portinatx, coucher de soleil sur les falaises</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/cambre-d-aze-coucher-de-soleil-nuages-cumulus.jpg</image:loc><image:title>Cambre d&#x27;Aze, coucher de soleil et cumulus</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/pissenlit-graines-en-gros-plan.jpg</image:loc><image:title>Pissenlit, graines en gros plan</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lune-de-jour-ciel-bleu-capcir.jpg</image:loc><image:title>Lune de jour dans le ciel bleu</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/bec-croise-des-sapins-sur-branche-enneigee.jpg</image:loc><image:title>Bec-croisé des sapins sur une branche enneigée</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/corbeau-en-vol-pins-noir-et-blanc.jpg</image:loc><image:title>Corbeau en vol, pins en noir et blanc</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/croissant-de-lune-ciel-nocturne-capcir.jpg</image:loc><image:title>Croissant de lune, ciel nocturne</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-vue-aerienne-sagrada-familia-noir-et-blanc.jpg</image:loc><image:title>Barcelone, vue aérienne de la Sagrada Família</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lac-de-balcere-brume-matinale-pyrenees-orientales.jpg</image:loc><image:title>Lac de Balcère, brume matinale</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/foret-de-matemale-brume-noir-et-blanc-capcir.jpg</image:loc><image:title>Forêt de Matemale dans la brume, noir et blanc</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-lever-de-soleil-nuages-sur-la-mediterranee.jpg</image:loc><image:title>Barcelone, lever de soleil sur la Méditerranée</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/gruissan-lever-de-soleil-effet-aquarelle-mer.jpg</image:loc><image:title>Gruissan, lever de soleil effet aquarelle</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/gruissan-lever-de-soleil-barque-de-peche.jpg</image:loc><image:title>Gruissan, barque de pêche au lever du soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lune-gibbeuse-ciel-nocturne-les-angles.jpg</image:loc><image:title>Lune gibbeuse, Les Angles</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/barcelone-lever-de-soleil-cheminees-sant-adria.jpg</image:loc><image:title>Barcelone, cheminées de Sant Adrià au lever du soleil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/vautour-fauve-en-vol-vue-de-dessous.jpg</image:loc><image:title>Vautour fauve en vol</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/grande-aigrette-en-vol-ailes-deployees.jpg</image:loc><image:title>Grande aigrette en vol</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/jeune-cervide-regard-face-foret-flou-premier-plan.jpg</image:loc><image:title>Jeune cervidé, regard de face en forêt</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lac-des-bouillouses-et-sommets-enneiges.jpg</image:loc><image:title>Lac des Bouillouses et sommets enneigés</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/deux-chevreuils-brume-matinale-prairie.jpg</image:loc><image:title>Deux chevreuils dans la brume matinale</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/jeune-cerf-elaphe-profil-foret-pyrenees-orientales.jpg</image:loc><image:title>Jeune cerf élaphe de profil</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/circaete-jean-le-blanc-en-vol.jpg</image:loc><image:title>Circaète Jean-le-Blanc en vol</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/mesange-noire-en-vol-ailes-deployees-pyrenees-orientales.jpg</image:loc><image:title>Mésange noire en vol</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/venturon-montagnard-sur-branche-morte-contre-jour.jpg</image:loc><image:title>Venturon montagnard en contre-jour</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/passereau-sur-branche-lumiere-rose.jpg</image:loc><image:title>Passereau sur une branche, lumière rose</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chevreuil-male-bois-prairie-pyrenees-orientales.jpg</image:loc><image:title>Chevreuil mâle et ses bois dans la prairie</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chevreuil-male-regard-face-prairie.jpg</image:loc><image:title>Chevreuil mâle, regard de face</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/chevreuil-dans-la-foret-capcir-pyrenees-orientales.jpg</image:loc><image:title>Chevreuil dans la forêt du Capcir</image:title></image:image>
+<image:image><image:loc>https://romainmalet.com/assets/img/lune-premier-quartier-capcir.jpg</image:loc><image:title>Lune, premier quartier</image:title></image:image>
 </url>
 </urlset>
