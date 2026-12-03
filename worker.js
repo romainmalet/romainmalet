@@ -6,9 +6,9 @@
 
 /* Catalogue : les prix sont décidés ICI, jamais par le navigateur du visiteur. */
 const PRODUITS = {
-  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true, marge: "marge blanche de 20 mm" },
-  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 90, livraison: true, marge: "marge blanche de 25 mm" },
-  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true, marge: "marge blanche de 35 mm" },
+  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true, marge: "marge blanche de 15 mm" },
+  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 90, livraison: true, marge: "marge blanche de 30 mm" },
+  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true, marge: "marge blanche de 30 mm" },
   perso: { nom: "Fichier HD — usage personnel", prix: 25, livraison: false }
 };
 /* Frais de port en euros, ajoutés aux tirages (0 = livraison offerte). À régler. */

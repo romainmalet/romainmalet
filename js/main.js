@@ -70,9 +70,9 @@ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":
 var SHOP={
   email:"romain.malet@gmail.com",
   tirages:[
-    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)", court:"A4 · 21 × 29,7 cm",  prix:69, w:210,h:297,marge:20,min:3000, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
-    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)", court:"A3 · 29,7 × 42 cm",  prix:90, w:297,h:420,marge:25,min:4300, lien:""},
-    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:35,min:4500, lien:""}
+    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)", court:"A4 · 21 × 29,7 cm",  prix:69, w:210,h:297,marge:15,min:3000, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
+    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)", court:"A3 · 29,7 × 42 cm",  prix:90, w:297,h:420,marge:30,min:4300, lien:""},
+    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:30,min:4500, lien:""}
   ],
   numerique:[
     {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", court:"HD · personnel", prix:25, lien:""},
@@ -157,8 +157,8 @@ function preview(photo,o,add){
   p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
   p.querySelector("span").textContent=o.label+" · "+ptxt(o)+(o.marge?" · marge blanche "+o.marge+" mm":"");
-  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));vf.style.width=Math.max(120,Math.round(w))+"px"}
-  if(mt){vf.classList.add("mat");vf.style.padding=mt.p+"%"}
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));w=Math.max(120,Math.round(w));vf.style.width=w+"px";if(mt)vf.style.padding=(w*mt.p/100).toFixed(1)+"px"}
+  if(mt){vf.classList.add("mat")}
   var va=p.querySelector(".va");if(o.prix==null)va.style.display="none";
   function close(){p.remove();document.removeEventListener("keydown",key);removeEventListener("resize",fit);document.body.style.overflow=""}
   function key(e){if(e.key==="Escape")close()}
