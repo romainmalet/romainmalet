@@ -151,23 +151,27 @@ function buyFallback(kind,photo,opt){
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
 var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=\"1.2\" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function preview(photo,o,add){
+function preview(photo,o,opts,add){
   var p=document.getElementById("pv");if(p)p.remove();
   p=document.createElement("div");p.id="pv";
-  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="vr">Voir en situation</button><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
+  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b></div><button type="button" class="vr">Voir en situation</button><div class="vc"><select class="vsel" aria-label="Format"></select><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
-  p.querySelector("span").textContent=o.label+" · "+ptxt(o)+(o.marge?" · marge blanche "+o.marge+" mm":"");
   var vs=p.querySelector(".vs"),vr=p.querySelector(".vr"),sc=false,rm=document.createElement("div");rm.className="rm";var ri=document.createElement("img");ri.alt=photo.t+" — mise en situation";ri.src=photo.src.replace("/assets/img/","/assets/img/situ/")+"?v=2";rm.appendChild(ri);
-  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));if(sc){var ra=photo.ar>=1?1.5:2/3;rm.style.width=Math.round(Math.max(200,Math.min(aw,ah*ra)))+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";if(mt)vf.style.padding=(w*mt.p/100).toFixed(1)+"px"}
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));var vb=p.querySelector(".vb");if(sc){var ra=photo.ar>=1?1.5:2/3,rw=Math.round(Math.max(200,Math.min(aw,ah*ra)));rm.style.width=rw+"px";vb.style.width=rw+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";vb.style.width=w+"px";vf.style.padding=mt?(w*mt.p/100).toFixed(1)+"px":""}
   if(mt){vf.classList.add("mat")}
-  var va=p.querySelector(".va");if(o.prix==null)va.style.display="none";
+  var va=p.querySelector(".va"),sel=p.querySelector(".vsel"),buyOpts=opts.filter(function(x){return x.prix!=null});
+  buyOpts.forEach(function(x,i){var e=document.createElement("option");e.value=i;e.textContent=(x.court||x.label)+" · "+eur(x.prix);sel.appendChild(e)});
+  sel.value=Math.max(0,buyOpts.indexOf(o));
   function close(){p.remove();document.removeEventListener("keydown",key);removeEventListener("resize",fit);document.body.style.overflow=""}
   function key(e){if(e.key==="Escape")close()}
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
-  va.onclick=function(){add();va.innerHTML=OK;setTimeout(function(){va.innerHTML=BAG},1400)};
+  /* Panier : ajoute le format choisi dans la liste, puis retour à la galerie de la boutique */
+  va.onclick=function(){add(buyOpts[+sel.value]);va.innerHTML=OK;setTimeout(close,700)};
   vr.onclick=function(){sc=!sc;if(sc){vs.replaceChildren(rm);vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()};
-  if(o.type!=="tirage")vr.style.display="none";ri.onerror=function(){vr.style.display="none"};
-  fit();addEventListener("resize",fit);
+  var noSit=false;ri.onerror=function(){noSit=true;vr.style.display="none"};
+  function setFmt(){var x=buyOpts[+sel.value];mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&!noSit;vr.style.display=t?"":"none";if(!t&&sc){sc=false;vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
+  sel.onchange=setFmt;
+  setFmt();addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
 }
 function card(photo,opts,kind,desc){
@@ -182,7 +186,7 @@ function card(photo,opts,kind,desc){
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
-  var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),function(){addCart(photo,o())})};
+  var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),opts,function(x){addCart(photo,x)})};
   ad.onclick=function(){addCart(photo,o())};
   return c;
 }
