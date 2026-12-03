@@ -1016,3 +1016,5 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 #boutique .pc .ft button.ad svg{width:32px;height:32px}
 #boutique .pc .ft button.by{padding:.8em 1.3em}
 @media (max-width:600px){#boutique{padding-left:16px;padding-right:16px}#boutique .pc .ft button.ad{width:42px;height:42px}#boutique .pc .ft button.ad svg{width:27px;height:27px}}
+/* Photos : pas de glisser, de sélection ni de menu d'appui long */
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

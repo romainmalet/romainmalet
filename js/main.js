@@ -203,3 +203,8 @@ saveCart();
 if(location.hash==="#boutique")open();
 })()
 ;(function(){if(!/[?&]paiement=ok/.test(location.search))return;try{localStorage.removeItem("rm_cart")}catch(x){}var d=document.createElement("div");d.id="thx";d.innerHTML="<b>Merci pour ta commande !</b> Tu vas recevoir un e-mail de confirmation de Stripe.<button type=\"button\" aria-label=\"Fermer\">×</button>";document.body.appendChild(d);d.querySelector("button").onclick=function(){d.remove()};try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}setTimeout(function(){d.remove()},12000)})();
+;(function(){/* Protection légère : pas de menu clic droit, de glisser-déposer ni d'appui long « enregistrer l'image » sur les photos */
+function isImg(e){var t=e.target;return t&&t.closest&&t.closest("img,.ph,.im,#lb,#pv,.fr")}
+document.addEventListener("contextmenu",function(e){if(isImg(e))e.preventDefault()},true);
+document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()},true);
+})();
