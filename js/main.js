@@ -70,7 +70,7 @@ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":
 var SHOP={
   email:"romain.malet@gmail.com",
   tirages:[
-    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)",  prix:35, lien:""},
+    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)",  prix:35, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
     {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)",  prix:55, lien:""},
     {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)",  prix:90, lien:""}
   ],
