@@ -84,7 +84,25 @@ var b=document.body,v=document.getElementById("bqv"),cur="tout";
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function eur(p){return p==null?"Sur devis":(p%1?p.toFixed(2).replace(".",","):p)+" €"}
 function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{id:slug(a.dataset.t),t:a.dataset.t,src:a.querySelector("img").src}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i})}
+var stripeP=null,ckout=null;
+function closePay(){var m=document.getElementById("pay");if(m)m.classList.remove("on");document.body.style.overflow="";if(ckout){try{ckout.destroy()}catch(x){}ckout=null}var e=document.getElementById("payc");if(e)e.innerHTML=""}
+function payModal(){var m=document.getElementById("pay");if(m)return m;m=document.createElement("div");m.id="pay";m.innerHTML='<div class="pb"><button type="button" class="px" aria-label="Fermer">×</button><div id="payc"></div></div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)closePay()});m.querySelector(".px").onclick=closePay;document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay()});return m}
+function loadStripe(){return stripeP||(stripeP=new Promise(function(ok,ko){if(window.Stripe)return ok();var s=document.createElement("script");s.src="https://js.stripe.com/v3/";s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
+function embedded(photo,opt){
+  return fetch("/api/config",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(c){
+    if(!c.publishableKey)throw 0;
+    return loadStripe().then(function(){
+      var stripe=window.Stripe(c.publishableKey);
+      var m=payModal();m.classList.add("on");document.body.style.overflow="hidden";
+      return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produit:opt.id,photo:photo?photo.id:"",titre:photo?photo.t:"",image:photo?photo.src:""})}).then(function(r){return r.json()}).then(function(d){if(!d.clientSecret)throw new Error(d.error||"checkout");return d.clientSecret})}}).then(function(co){ckout=co;co.mount("#payc")});
+    });
+  });
+}
 function buy(kind,photo,opt){
+  if(opt.prix!=null&&opt.id){embedded(photo,opt).catch(function(){closePay();buyFallback(kind,photo,opt)});return}
+  buyFallback(kind,photo,opt)
+}
+function buyFallback(kind,photo,opt){
   var ref=(kind+"__"+opt.id+(photo?"__"+photo.id:"")).slice(0,200);
   if(opt.lien){var u=opt.lien+(opt.lien.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(ref);window.open(u,"_blank","noopener");return}
   var what=(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nPrix : "+eur(opt.prix)+"\nRéférence : "+ref;
@@ -124,3 +142,4 @@ window.addEventListener("click",function(e){var a=e.target.closest&&e.target.clo
 var lbuy=document.getElementById("lbuy");if(lbuy)lbuy.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById("lt").textContent;document.getElementById("lb").classList.remove("open");open(slug(t))},true);
 if(location.hash==="#boutique")open();
 })()
+;(function(){if(!/[?&]paiement=ok/.test(location.search))return;var d=document.createElement("div");d.id="thx";d.innerHTML="<b>Merci pour ta commande !</b> Tu vas recevoir un e-mail de confirmation de Stripe.<button type=\"button\" aria-label=\"Fermer\">×</button>";document.body.appendChild(d);d.querySelector("button").onclick=function(){d.remove()};try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}setTimeout(function(){d.remove()},12000)})();
