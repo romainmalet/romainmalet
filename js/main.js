@@ -154,16 +154,19 @@ var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 function preview(photo,o,add){
   var p=document.getElementById("pv");if(p)p.remove();
   p=document.createElement("div");p.id="pv";
-  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
+  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="vr">Voir en situation</button><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
   p.querySelector("span").textContent=o.label+" · "+ptxt(o)+(o.marge?" · marge blanche "+o.marge+" mm":"");
-  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));w=Math.max(120,Math.round(w));vf.style.width=w+"px";if(mt)vf.style.padding=(w*mt.p/100).toFixed(1)+"px"}
+  var vs=p.querySelector(".vs"),vr=p.querySelector(".vr"),sc=false,rm=document.createElement("div");rm.className="rm";var ri=document.createElement("img");ri.alt=photo.t+" — mise en situation";ri.src=photo.src.replace("/assets/img/","/assets/img/situ/");rm.appendChild(ri);
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));if(sc){var ra=photo.ar>=1?1.5:2/3;rm.style.width=Math.round(Math.max(200,Math.min(aw,ah*ra)))+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";if(mt)vf.style.padding=(w*mt.p/100).toFixed(1)+"px"}
   if(mt){vf.classList.add("mat")}
   var va=p.querySelector(".va");if(o.prix==null)va.style.display="none";
   function close(){p.remove();document.removeEventListener("keydown",key);removeEventListener("resize",fit);document.body.style.overflow=""}
   function key(e){if(e.key==="Escape")close()}
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   va.onclick=function(){add();va.innerHTML=OK;setTimeout(function(){va.innerHTML=BAG},1400)};
+  vr.onclick=function(){sc=!sc;if(sc){vs.replaceChildren(rm);vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()};
+  if(o.type!=="tirage")vr.style.display="none";ri.onerror=function(){vr.style.display="none"};
   fit();addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
 }
