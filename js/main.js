@@ -239,7 +239,7 @@ new MutationObserver(function(){var lb=document.getElementById("lb");if(lb&&!lb.
 })();
 ;(function(){/* Flèche « faire défiler » en bas des pages à grande photo (Accueil, À propos) : disparaît en fondu au défilement */
 var d=document.createElement("button");d.type="button";d.id="sd";d.setAttribute("aria-label","Faire défiler vers le bas");
-d.innerHTML='<svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M5 10l7 7 7-7"/><path class="c2" d="M5 20l7 7 7-7"/></svg>';
+d.innerHTML='<i class="rp"></i><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M5 14l7 7 7-7"/></svg>';
 document.body.appendChild(d);
 function upd(){var b=document.body,on=!(b.classList.contains("cp")||b.classList.contains("bq")||b.classList.contains("sr"));
   var o=on?Math.max(0,1-scrollY/(innerHeight*.22)):0;d.style.opacity=o;d.style.visibility=o>0.01?"visible":"hidden";d.style.pointerEvents=o>0.3?"auto":"none"}

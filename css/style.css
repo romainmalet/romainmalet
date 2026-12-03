@@ -1037,10 +1037,11 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 @media (max-width:600px){#boutique .pc select{font-size:12px;padding-right:1.8em}}
 /* Page À propos : fond en relief de carte, très atténué */
 body.ap #cx{background:linear-gradient(rgba(236,235,231,.92),rgba(236,235,231,.92)),url(../assets/img/fond-relief.jpg) center/cover fixed #ecebe7!important}
-/* Flèche « faire défiler » */
-#sd{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;width:44px;height:64px;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .35s ease,visibility .35s;-webkit-tap-highlight-color:transparent}
-#sd svg{width:100%;height:100%;overflow:visible}
-#sd .c1,#sd .c2{animation:sdn 1.8s ease-in-out infinite}
-#sd .c2{animation-delay:.25s}
-@keyframes sdn{0%{opacity:0;transform:translateY(-6px)}45%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){#sd .c1,#sd .c2{animation:none;opacity:.9}}
+/* Flèche « faire défiler » : un seul chevron qui apparaît, descend et disparaît, avec une onde qui s'étend */
+#sd{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;width:56px;height:64px;padding:0;border:0;background:none;color:#fff;cursor:pointer;transition:opacity .35s ease,visibility .35s;-webkit-tap-highlight-color:transparent}
+#sd svg{position:relative;width:44px;height:64px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+#sd .c1{animation:sdn 2.2s ease-in-out infinite}
+#sd .rp{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.2px solid rgba(255,255,255,.85);border-radius:50%;opacity:0;pointer-events:none;animation:sdo 2.2s ease-out infinite}
+@keyframes sdn{0%{opacity:0;transform:translateY(-8px)}35%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(12px)}}
+@keyframes sdo{0%,30%{opacity:0;transform:scale(.3)}38%{opacity:.7}100%{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){#sd .c1{animation:none;opacity:.9}#sd .rp{display:none}}
