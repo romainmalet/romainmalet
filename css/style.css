@@ -1048,3 +1048,6 @@ body.ap #cx{background:linear-gradient(rgba(236,235,231,.92),rgba(236,235,231,.9
 /* À propos : cadres bio, carte et photographes plus larges */
 body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!important}
 @media (max-width:700px){body.ap #cx .w,body.ap #cx .mp{max-width:calc(100vw - 24px)!important}}
+/* Chevron : même gris que le sac du panier */
+#sd{color:#a6a6ac}
+#sd .rp{border-color:rgba(166,166,172,.85)}
