@@ -979,9 +979,8 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 #pv .va{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#1d1d1f;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
 #pv .va:active{transform:scale(.94)}
 #pv .va svg{width:28px;height:28px}
-/* Panier rempli : légère respiration du bouton */
-#ig.has svg{animation:breathe 2.6s ease-in-out infinite}
-#ig.has{animation:breathe 2.6s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.07)}}
-#ig.has svg{animation:none}
-#cn,#cn.on{display:none!important}
+/* Panier : bouton verre liquide plus gros, nombre d'articles au centre du sac */
+#ig{width:70px!important;height:70px!important;right:35px!important}
+#ig svg{width:42px!important;height:42px!important}
+#ig #cn{display:none!important;position:absolute;top:57%;left:50%;right:auto;transform:translate(-50%,-50%);min-width:0;height:auto;padding:0;background:none;border-radius:0;box-shadow:none;color:#1d1d1f;font:500 17px/1 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;pointer-events:none}
+#ig #cn.on{display:block!important}
