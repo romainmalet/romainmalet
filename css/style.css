@@ -1009,3 +1009,10 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 #boutique .bw{max-width:none}
 #boutique .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:1000px){#boutique .pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Boutique : marges latérales plus larges, bouton panier (sac +) plus gros */
+#boutique{padding-left:clamp(20px,9vw,220px);padding-right:clamp(20px,9vw,220px)}
+#boutique .pc .ft button.ad{width:50px;height:50px}
+#boutique .pc .ft button.ad svg{width:32px;height:32px}
+#boutique .pc .ft button.by{padding:.8em 1.3em}
+@media (max-width:600px){#boutique{padding-left:16px;padding-right:16px}#boutique .pc .ft button.ad{width:42px;height:42px}#boutique .pc .ft button.ad svg{width:27px;height:27px}}
