@@ -982,5 +982,7 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 /* Panier : bouton verre liquide plus gros, nombre d'articles au centre du sac */
 #ig{width:70px!important;height:70px!important;right:35px!important}
 #ig svg{width:42px!important;height:42px!important}
-#ig #cn{display:none!important;position:absolute;top:57%;left:50%;right:auto;transform:translate(-50%,-50%);min-width:0;height:auto;padding:0;background:none;border-radius:0;box-shadow:none;color:#1d1d1f;font:500 17px/1 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;pointer-events:none}
+#ig #cn{display:none!important;position:absolute;top:57%;left:50%;right:auto;transform:translate(-50%,-50%);min-width:0;height:auto;padding:0;background:none;border-radius:0;box-shadow:none;color:#1d1d1f;font:500 14px/1 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;pointer-events:none}
 #ig #cn.on{display:block!important}
+/* Panier : verre liquide plus lisible (liseré, reflets, flou) */
+#ig{background:rgba(255,255,255,.18)!important;-webkit-backdrop-filter:saturate(200%) blur(20px) brightness(1.08)!important;backdrop-filter:saturate(200%) blur(20px) brightness(1.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 18px rgba(255,255,255,.3),0 10px 28px -6px rgba(0,0,0,.28)!important}
