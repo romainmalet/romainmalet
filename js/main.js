@@ -255,3 +255,19 @@ new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter
 d.addEventListener("click",function(){scrollTo({top:innerHeight-40,behavior:"smooth"})});
 upd();
 })();
+
+;(function(){/* Barre de recherche : exemples tapés lettre par lettre dans le champ (montagne, cerf, rapace, soleil) */
+var W=["montagne","cerf","rapace","soleil"],wi=0,ci=0,del=false;
+function ins(){return [].slice.call(document.querySelectorAll("#si,.si"))}
+function set(t){ins().forEach(function(e){e.setAttribute("placeholder",t||" ")})}
+ins().forEach(function(e){e.setAttribute("aria-label","Rechercher")});
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){set("Rechercher");return}
+function tick(){
+  if(document.hidden||!document.querySelector(".sw.open")){ci=0;del=false;wi=0;set("");setTimeout(tick,300);return}
+  var w=W[wi],d;
+  if(!del){ci++;set(w.slice(0,ci));if(ci>=w.length){del=true;d=1500}else d=100+Math.random()*70}
+  else{ci--;set(w.slice(0,ci));if(ci<=0){del=false;wi=(wi+1)%W.length;d=450}else d=45}
+  setTimeout(tick,d)
+}
+tick()
+})();
