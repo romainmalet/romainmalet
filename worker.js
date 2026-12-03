@@ -6,10 +6,10 @@
 
 /* Catalogue : les prix sont décidés ICI, jamais par le navigateur du visiteur. */
 const PRODUITS = {
-  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true  },
-  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 90, livraison: true  },
-  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true  },
-  perso: { nom: "Fichier HD — usage personnel", prix: 15, livraison: false }
+  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true, marge: "marge blanche de 15 mm" },
+  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 90, livraison: true, marge: "marge blanche de 30 mm" },
+  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true, marge: "marge blanche de 30 mm" },
+  perso: { nom: "Fichier HD — usage personnel", prix: 25, livraison: false }
 };
 /* Frais de port en euros, ajoutés aux tirages (0 = livraison offerte). À régler. */
 const FRAIS_DE_PORT_EUR = 0;
@@ -60,7 +60,7 @@ export default {
         p.set(k + "[price_data][currency]", "eur");
         p.set(k + "[price_data][unit_amount]", String(l.prod.prix * 100));
         p.set(k + "[price_data][product_data][name]", nom);
-        p.set(k + "[price_data][product_data][description]", "Romain Malet — photographie de nature");
+        p.set(k + "[price_data][product_data][description]", "Romain Malet — photographie de nature" + (l.prod.marge ? " · " + l.prod.marge : ""));
         if (l.image) p.set(k + "[price_data][product_data][images][0]", l.image);
       });
       const resume = lignes.map((l) => l.qty + " × " + (l.titre || l.photo) + " — " + l.prod.nom).join(" | ").slice(0, 490);

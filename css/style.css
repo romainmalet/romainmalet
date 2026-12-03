@@ -992,3 +992,16 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 #ig.has::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid #FF7A00;pointer-events:none;animation:lpr 1.5s ease-in-out infinite}
 @keyframes lpr{0%,100%{border-color:rgba(166,166,172,.6)}18%{border-color:#FF7A00}36%{border-color:#FF1F6E}54%{border-color:#B01CFF}72%{border-color:#0A8CFF}88%{border-color:#FF7A00}}
 @media (prefers-reduced-motion:reduce){#ig.has::after{animation:none}}
+
+/* Marge blanche d'impression des tirages */
+#boutique .pc .im .fr{display:contents}
+#boutique .pc .im.mat{display:flex;align-items:center;justify-content:center}
+#boutique .pc .im.mat .fr{display:block;box-sizing:border-box;width:min(100%,calc(75% / var(--k,1)));background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 20px -8px rgba(0,0,0,.35)}
+#boutique .pc .im.mat .fr img{position:static;display:block;width:100%;height:auto}
+#pv .vs{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#pv .vf{box-sizing:border-box;line-height:0}
+#pv .vf.mat{background:#fff}
+#pv .vf img{display:block;width:100%;height:auto;max-width:none;max-height:none;border-radius:0}
+#pv .vf:not(.mat) img{border-radius:10px}
+#pv .vf img{box-shadow:none}
+#pv .vf{box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
