@@ -148,9 +148,10 @@ function buyFallback(kind,photo,opt){
   var body="Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
+var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function card(photo,opts,kind,desc){
   var c=document.createElement("article");c.className="pc";c.dataset.id=photo.id;
-  c.innerHTML='<div class="im"><img alt="" loading="lazy"></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad">Au panier</button><button type="button" class="by"></button></span></div></div>';
+  c.innerHTML='<div class="im"><img alt="" loading="lazy"></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button><button type="button" class="by"></button></span></div></div>';
   c.querySelector("img").src=photo.src;c.querySelector("img").alt=photo.t;c.querySelector("h3").textContent=photo.t;if(desc)c.querySelector(".ds").textContent=desc;
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
@@ -158,7 +159,7 @@ function card(photo,opts,kind,desc){
   function up(){pr.textContent=eur(o().prix);if(o().type==="tirage"&&o().prix!=null){var sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
-  ad.onclick=function(){addCart(photo,o());ad.textContent="Ajouté ✓";setTimeout(function(){ad.textContent="Au panier"},1400)};
+  ad.onclick=function(){addCart(photo,o());ad.innerHTML=OK;setTimeout(function(){ad.innerHTML=BAG},1400)};
   return c;
 }
 function render(){

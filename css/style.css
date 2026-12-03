@@ -971,3 +971,8 @@ body.atb #ig{transition:bottom .45s ease 0s,transform .3s ease,color 1s ease,wid
 #ig.has #cn{top:0;right:0}
 #ig.has,#ig.has.dk{color:#1d1d1f!important}
 #ig.has::after{opacity:.5}
+
+#boutique .pg{grid-template-columns:repeat(2,1fr)}
+#boutique .pc .ft button.ad{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%}
+#boutique .pc .ft button.ad svg{width:22px;height:22px}
+@media (max-width:600px){#boutique .pg{gap:14px 10px}#boutique .pc .bd{padding:12px;gap:10px}#boutique .pc h3{font-size:14px}#boutique .pc select{font-size:12px;padding:.55em .6em}#boutique .pc .pr{font-size:15px}#boutique .pc .ft button{font-size:13px;padding:.6em .9em}#boutique .pc .ft button.ad{width:36px;height:36px;padding:0}}
