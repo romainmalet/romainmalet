@@ -88,19 +88,57 @@ var stripeP=null,ckout=null;
 function closePay(){var m=document.getElementById("pay");if(m)m.classList.remove("on");document.body.style.overflow="";if(ckout){try{ckout.destroy()}catch(x){}ckout=null}var e=document.getElementById("payc");if(e)e.innerHTML=""}
 function payModal(){var m=document.getElementById("pay");if(m)return m;m=document.createElement("div");m.id="pay";m.innerHTML='<div class="pb"><button type="button" class="px" aria-label="Fermer">×</button><div id="payc"></div></div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)closePay()});m.querySelector(".px").onclick=closePay;document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay()});return m}
 function loadStripe(){return stripeP||(stripeP=new Promise(function(ok,ko){if(window.Stripe)return ok();var s=document.createElement("script");s.src="https://js.stripe.com/v3/";s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
-function embedded(photo,opt){
+function embedded(items){
   return fetch("/api/config",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(c){
     if(!c.publishableKey)throw 0;
     return loadStripe().then(function(){
       var stripe=window.Stripe(c.publishableKey);
-      var m=payModal();m.classList.add("on");document.body.style.overflow="hidden";
-      return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({produit:opt.id,photo:photo?photo.id:"",titre:photo?photo.t:"",image:photo?photo.src:""})}).then(function(r){return r.json()}).then(function(d){if(!d.clientSecret)throw new Error(d.error||"checkout");return d.clientSecret})}}).then(function(co){ckout=co;co.mount("#payc")});
+      var m=payModal();m.classList.add("on");document.body.style.overflow="hidden";document.getElementById("payc").innerHTML="";
+      return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items})}).then(function(r){return r.json()}).then(function(d){if(!d.clientSecret)throw new Error(d.error||"checkout");return d.clientSecret})}}).then(function(co){ckout=co;co.mount("#payc")});
     });
   });
 }
+function item(photo,opt,q){return{produit:opt.id,photo:photo.id,titre:photo.t,image:photo.src,qty:q||1}}
 function buy(kind,photo,opt){
-  if(opt.prix!=null&&opt.id){embedded(photo,opt).catch(function(){closePay();buyFallback(kind,photo,opt)});return}
+  if(opt.prix!=null&&opt.id){embedded([item(photo,opt)]).catch(function(){closePay();buyFallback(kind,photo,opt)});return}
   buyFallback(kind,photo,opt)
+}
+/* ---------- Panier ---------- */
+var CART=[];try{CART=JSON.parse(localStorage.getItem("rm_cart")||"[]")}catch(x){}
+if(!Array.isArray(CART))CART=[];
+function allOpts(){return SHOP.tirages.concat(SHOP.numerique)}
+function optById(id){return allOpts().filter(function(o){return o.id===id})[0]}
+CART=CART.filter(function(i){return i&&optById(i.produit)&&optById(i.produit).prix!=null});
+function saveCart(){try{localStorage.setItem("rm_cart",JSON.stringify(CART))}catch(x){}var n=CART.reduce(function(s,i){return s+i.qty},0),e=document.getElementById("cn");if(e){e.textContent=n;e.classList.toggle("on",n>0)}var l=document.getElementById("ig");if(l)l.setAttribute("aria-label","Panier"+(n?" ("+n+")":""))}
+function addCart(photo,opt){var f=CART.filter(function(i){return i.produit===opt.id&&i.photo===photo.id})[0];if(f)f.qty=Math.min(10,f.qty+1);else CART.push(item(photo,opt));saveCart();var l=document.getElementById("ig");if(l){l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump")}}
+function cartTotal(){return CART.reduce(function(s,i){return s+optById(i.produit).prix*i.qty},0)}
+function openCart(){
+  var mo=payModal(),c=document.getElementById("payc");mo.classList.add("on");document.body.style.overflow="hidden";c.innerHTML="";
+  var w=document.createElement("div");w.className="crt";c.appendChild(w);
+  function draw(){
+    w.innerHTML="<h3>Panier</h3>";
+    if(!CART.length){var p=document.createElement("p");p.className="ce";p.textContent="Ton panier est vide.";w.appendChild(p);var bb=document.createElement("button");bb.type="button";bb.className="cg";bb.textContent="Voir la boutique";bb.onclick=function(){closePay();open()};w.appendChild(bb);return}
+    CART.forEach(function(i,k){
+      var o=optById(i.produit),r=document.createElement("div");r.className="cr";
+      r.innerHTML='<img alt=""><div class="ci"><b></b><span></span></div><div class="cq"><button type="button" aria-label="Moins">−</button><i></i><button type="button" aria-label="Plus">+</button></div><div class="cp"></div><button type="button" class="cx" aria-label="Retirer">×</button>';
+      r.querySelector("img").src=i.image;r.querySelector("b").textContent=i.titre;r.querySelector("span").textContent=o.label;r.querySelector("i").textContent=i.qty;r.querySelector(".cp").textContent=eur(o.prix*i.qty);
+      var bs=r.querySelectorAll(".cq button");
+      bs[0].onclick=function(){i.qty--;if(i.qty<1)CART.splice(k,1);saveCart();draw()};
+      bs[1].onclick=function(){i.qty=Math.min(10,i.qty+1);saveCart();draw()};
+      r.querySelector(".cx").onclick=function(){CART.splice(k,1);saveCart();draw()};
+      w.appendChild(r)});
+    var t=document.createElement("div");t.className="ctt";t.innerHTML="<span>Total</span><b></b>";t.querySelector("b").textContent=eur(cartTotal());w.appendChild(t);
+    if(CART.some(function(i){return optById(i.produit).type==="tirage"})){var s=document.createElement("p");s.className="cs";s.textContent="Livraison incluse pour les tirages.";w.appendChild(s)}
+    var pb=document.createElement("button");pb.type="button";pb.className="cg";pb.textContent="Payer";
+    pb.onclick=function(){embedded(CART.map(function(i){return{produit:i.produit,photo:i.photo,titre:i.titre,image:i.image,qty:i.qty}})).catch(function(){closePay();cartMail()})};
+    w.appendChild(pb);
+    var lk=document.createElement("button");lk.type="button";lk.className="cl";lk.textContent="Continuer mes achats";lk.onclick=function(){closePay();open()};w.appendChild(lk);
+  }
+  draw();
+}
+function cartMail(){
+  var what=CART.map(function(i){var o=optById(i.produit);return "- "+i.titre+" — "+o.label+" × "+i.qty+" ("+eur(o.prix*i.qty)+")"}).join("\n");
+  var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Commande — panier")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nTotal : "+eur(cartTotal())+"\n\nNom :\nAdresse de livraison :\n\nMerci !");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
 }
 function buyFallback(kind,photo,opt){
   var ref=(kind+"__"+opt.id+(photo?"__"+photo.id:"")).slice(0,200);
@@ -112,14 +150,15 @@ function buyFallback(kind,photo,opt){
 }
 function card(photo,opts,kind,desc){
   var c=document.createElement("article");c.className="pc";c.dataset.id=photo.id;
-  c.innerHTML='<div class="im"><img alt="" loading="lazy"></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><button type="button"></button></div></div>';
+  c.innerHTML='<div class="im"><img alt="" loading="lazy"></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad">Au panier</button><button type="button" class="by"></button></span></div></div>';
   c.querySelector("img").src=photo.src;c.querySelector("img").alt=photo.t;c.querySelector("h3").textContent=photo.t;if(desc)c.querySelector(".ds").textContent=desc;
-  var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft button");
+  var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=eur(o().prix);if(o().type==="tirage"&&o().prix!=null){var sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter"}
+  function up(){pr.textContent=eur(o().prix);if(o().type==="tirage"&&o().prix!=null){var sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
+  ad.onclick=function(){addCart(photo,o());ad.textContent="Ajouté ✓";setTimeout(function(){ad.textContent="Au panier"},1400)};
   return c;
 }
 function render(){
@@ -137,9 +176,10 @@ function open(focusId){
   window.scrollTo(0,0);
 }
 window.openShop=open;
-window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");
+window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(a.id==="ig"){e.preventDefault();e.stopPropagation();openCart();return}var h=a.getAttribute("href");
   if(h==="#boutique"){e.preventDefault();open()}else if(b.classList.contains("bq")){b.classList.remove("bq");if(h==="#portfolio"||h==="#top"||h==="#"){try{history.replaceState(null,"",h==="#"?" ":h)}catch(x){}}}},true);
 var lbuy=document.getElementById("lbuy");if(lbuy)lbuy.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById("lt").textContent;document.getElementById("lb").classList.remove("open");open(slug(t))},true);
+saveCart();
 if(location.hash==="#boutique")open();
 })()
-;(function(){if(!/[?&]paiement=ok/.test(location.search))return;var d=document.createElement("div");d.id="thx";d.innerHTML="<b>Merci pour ta commande !</b> Tu vas recevoir un e-mail de confirmation de Stripe.<button type=\"button\" aria-label=\"Fermer\">×</button>";document.body.appendChild(d);d.querySelector("button").onclick=function(){d.remove()};try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}setTimeout(function(){d.remove()},12000)})();
+;(function(){if(!/[?&]paiement=ok/.test(location.search))return;try{localStorage.removeItem("rm_cart")}catch(x){}var d=document.createElement("div");d.id="thx";d.innerHTML="<b>Merci pour ta commande !</b> Tu vas recevoir un e-mail de confirmation de Stripe.<button type=\"button\" aria-label=\"Fermer\">×</button>";document.body.appendChild(d);d.querySelector("button").onclick=function(){d.remove()};try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}setTimeout(function(){d.remove()},12000)})();
