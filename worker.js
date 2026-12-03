@@ -30,34 +30,44 @@ export default {
       if (!env.STRIPE_SECRET_KEY) return json({ error: "Paiement non configuré" }, 503);
       let d;
       try { d = await request.json(); } catch (e) { return json({ error: "Requête invalide" }, 400); }
-      const prod = PRODUITS[d.produit];
-      if (!prod) return json({ error: "Produit inconnu" }, 400);
-      const photo = String(d.photo || "").slice(0, 120);
-      const titre = String(d.titre || "").replace(/[\r\n]+/g, " ").slice(0, 120);
-      let image = "";
-      try {
-        const u = new URL(String(d.image || ""), url.origin);
-        if (u.origin === url.origin && u.pathname.startsWith("/assets/img/")) image = u.href;
-      } catch (e) {}
+      /* Panier : d.items = [{produit, photo, titre, image, qty}] (ou, ancien format, une seule photo). */
+      const brut = Array.isArray(d.items) ? d.items : [d];
+      if (!brut.length || brut.length > 20) return json({ error: "Panier invalide" }, 400);
+      const lignes = [];
+      for (const it of brut) {
+        const prod = PRODUITS[it.produit];
+        if (!prod) return json({ error: "Produit inconnu" }, 400);
+        const qty = Math.min(10, Math.max(1, parseInt(it.qty, 10) || 1));
+        const photo = String(it.photo || "").slice(0, 120);
+        const titre = String(it.titre || "").replace(/[\r\n]+/g, " ").slice(0, 120);
+        let image = "";
+        try {
+          const u = new URL(String(it.image || ""), url.origin);
+          if (u.origin === url.origin && u.pathname.startsWith("/assets/img/")) image = u.href;
+        } catch (e) {}
+        lignes.push({ id: it.produit, prod, qty, photo, titre, image });
+      }
 
       const p = new URLSearchParams();
       p.set("mode", "payment");
       p.set("ui_mode", "embedded");
       p.set("return_url", url.origin + "/?paiement=ok&session_id={CHECKOUT_SESSION_ID}");
-      p.set("client_reference_id", (d.produit + "__" + photo).slice(0, 200));
-      p.set("line_items[0][quantity]", "1");
-      p.set("line_items[0][price_data][currency]", "eur");
-      p.set("line_items[0][price_data][unit_amount]", String(prod.prix * 100));
-      p.set("line_items[0][price_data][product_data][name]", (titre ? titre + " — " : "") + prod.nom);
-      p.set("line_items[0][price_data][product_data][description]", "Romain Malet — photographie de nature");
-      if (image) p.set("line_items[0][price_data][product_data][images][0]", image);
-      p.set("metadata[photo]", titre || photo);
-      p.set("metadata[photo_id]", photo);
-      p.set("metadata[produit]", prod.nom);
-      p.set("payment_intent_data[metadata][photo]", titre || photo);
-      p.set("payment_intent_data[metadata][produit]", prod.nom);
-      p.set("payment_intent_data[description]", (titre ? titre + " — " : "") + prod.nom);
-      if (prod.livraison) {
+      p.set("client_reference_id", (lignes.length === 1 ? lignes[0].id + "__" + lignes[0].photo : "panier").slice(0, 200));
+      lignes.forEach((l, i) => {
+        const nom = (l.titre ? l.titre + " — " : "") + l.prod.nom;
+        const k = "line_items[" + i + "]";
+        p.set(k + "[quantity]", String(l.qty));
+        p.set(k + "[price_data][currency]", "eur");
+        p.set(k + "[price_data][unit_amount]", String(l.prod.prix * 100));
+        p.set(k + "[price_data][product_data][name]", nom);
+        p.set(k + "[price_data][product_data][description]", "Romain Malet — photographie de nature");
+        if (l.image) p.set(k + "[price_data][product_data][images][0]", l.image);
+      });
+      const resume = lignes.map((l) => l.qty + " × " + (l.titre || l.photo) + " — " + l.prod.nom).join(" | ").slice(0, 490);
+      p.set("metadata[commande]", resume);
+      p.set("payment_intent_data[metadata][commande]", resume);
+      p.set("payment_intent_data[description]", resume.slice(0, 300));
+      if (lignes.some((l) => l.prod.livraison)) {
         PAYS_LIVRAISON.forEach((c, i) => p.set("shipping_address_collection[allowed_countries][" + i + "]", c));
         p.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
         p.set("shipping_options[0][shipping_rate_data][display_name]", "Livraison incluse");
