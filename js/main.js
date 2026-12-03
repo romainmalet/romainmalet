@@ -117,7 +117,7 @@ function card(photo,opts,kind,desc){
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft button");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=eur(o().prix);bt.textContent=o().prix==null?"Demander":"Acheter"}
+  function up(){pr.textContent=eur(o().prix);if(o().type==="tirage"&&o().prix!=null){var sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter"}
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
   return c;
