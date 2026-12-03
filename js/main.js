@@ -109,7 +109,7 @@ if(!Array.isArray(CART))CART=[];
 function allOpts(){return SHOP.tirages.concat(SHOP.numerique)}
 function optById(id){return allOpts().filter(function(o){return o.id===id})[0]}
 CART=CART.filter(function(i){return i&&optById(i.produit)&&optById(i.produit).prix!=null});
-function saveCart(){try{localStorage.setItem("rm_cart",JSON.stringify(CART))}catch(x){}var n=CART.reduce(function(s,i){return s+i.qty},0),e=document.getElementById("cn");if(e){e.textContent=n;e.classList.toggle("on",n>0)}var l=document.getElementById("ig");if(l)l.setAttribute("aria-label","Panier"+(n?" ("+n+")":""))}
+function saveCart(){try{localStorage.setItem("rm_cart",JSON.stringify(CART))}catch(x){}var n=CART.reduce(function(s,i){return s+i.qty},0),e=document.getElementById("cn");if(e){e.textContent=n;e.classList.toggle("on",n>0)}var l=document.getElementById("ig");if(l){l.setAttribute("aria-label","Panier"+(n?" ("+n+")":""));l.classList.toggle("has",n>0)}}
 function addCart(photo,opt){var f=CART.filter(function(i){return i.produit===opt.id&&i.photo===photo.id})[0];if(f)f.qty=Math.min(10,f.qty+1);else CART.push(item(photo,opt));saveCart();var l=document.getElementById("ig");if(l){l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump")}}
 function cartTotal(){return CART.reduce(function(s,i){return s+optById(i.produit).prix*i.qty},0)}
 function openCart(){
