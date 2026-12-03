@@ -174,8 +174,7 @@ function card(photo,opts,kind,desc){
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse · marge blanche "+o().marge+" mm";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="sur devis";pr.appendChild(sm)}
-    var im=c.querySelector(".im"),fr=c.querySelector(".fr"),mt=mat(o(),photo.ar);if(mt){im.classList.add("mat");fr.style.padding=mt.p+"%";fr.style.setProperty("--k",mt.k.toFixed(4))}else{im.classList.remove("mat");fr.style.padding="";fr.style.removeProperty("--k")}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
+  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="sur devis";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
   var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),function(){addCart(photo,o())})};
