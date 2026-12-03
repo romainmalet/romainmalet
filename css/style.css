@@ -989,3 +989,9 @@ body.atb #ig{transition:bottom .45s ease 0s,transform .3s ease,color 1s ease,wid
 #pv .va{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:#1d1d1f;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
 #pv .va:active{transform:scale(.94)}
 #pv .va svg{width:28px;height:28px}
+/* Panier rempli : seulement le contour arc-en-ciel animé de la loupe (pas de pastille chiffrée) */
+#cn,#cn.on{display:none!important}
+#ig.has{background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#ig.has::after{opacity:.75;filter:blur(7px);animation:glowp 2.4s ease-in-out infinite}
+@keyframes glowp{50%{opacity:.3}}
+#ig.has::after{inset:-12px;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px))}
