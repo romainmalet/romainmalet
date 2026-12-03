@@ -6,7 +6,7 @@
 
 /* Catalogue : les prix sont décidés ICI, jamais par le navigateur du visiteur. */
 const PRODUITS = {
-  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 35, livraison: true  },
+  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true  },
   a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 55, livraison: true  },
   a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 90, livraison: true  },
   perso: { nom: "Fichier HD — usage personnel", prix: 15, livraison: false }
@@ -60,7 +60,7 @@ export default {
       if (prod.livraison) {
         PAYS_LIVRAISON.forEach((c, i) => p.set("shipping_address_collection[allowed_countries][" + i + "]", c));
         p.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-        p.set("shipping_options[0][shipping_rate_data][display_name]", "Livraison");
+        p.set("shipping_options[0][shipping_rate_data][display_name]", "Livraison incluse");
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(FRAIS_DE_PORT_EUR * 100)));
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
       }
