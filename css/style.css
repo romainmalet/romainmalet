@@ -1022,3 +1022,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 /* Bouton sac des cartes : trait fin, nombre d'exemplaires au centre */
 #boutique .pc .ft button.ad{position:relative}
 #boutique .pc .ft button.ad .n{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:300 14px/1 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;font-style:normal;color:#1d1d1f;pointer-events:none}
+/* Sac des cartes : un peu plus grand */
+#boutique .pc .ft button.ad{width:60px;height:60px}
+#boutique .pc .ft button.ad svg{width:40px;height:40px}
+#boutique .pc .ft button.ad .n{font-size:16px}
+@media (max-width:600px){#boutique .pc .ft button.ad{width:50px;height:50px}#boutique .pc .ft button.ad svg{width:33px;height:33px}#boutique .pc .ft button.ad .n{font-size:14px}}
