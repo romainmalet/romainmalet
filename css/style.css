@@ -1005,3 +1005,7 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 #pv .vf:not(.mat) img{border-radius:10px}
 #pv .vf img{box-shadow:none}
 #pv .vf{box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+/* Boutique : pleine largeur, jusqu'à 3 photos par ligne, toutes de même taille */
+#boutique .bw{max-width:none}
+#boutique .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1000px){#boutique .pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
