@@ -1045,3 +1045,6 @@ body.ap #cx{background:linear-gradient(rgba(236,235,231,.92),rgba(236,235,231,.9
 @keyframes sdn{0%{opacity:0;transform:translateY(-8px)}35%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(12px)}}
 @keyframes sdo{0%,30%{opacity:0;transform:scale(.3)}38%{opacity:.7}100%{opacity:0;transform:scale(1.7)}}
 @media (prefers-reduced-motion:reduce){#sd .c1{animation:none;opacity:.9}#sd .rp{display:none}}
+/* À propos : cadres bio, carte et photographes plus larges */
+body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!important}
+@media (max-width:700px){body.ap #cx .w,body.ap #cx .mp{max-width:calc(100vw - 24px)!important}}
