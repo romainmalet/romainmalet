@@ -1051,8 +1051,3 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 /* Chevron : même gris que le sac du panier */
 #sd{color:#a6a6ac}
 #sd .rp{border-color:rgba(166,166,172,.85)}
-
-#pv .vr{flex:none;margin-left:auto;margin-right:12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:13px;padding:9px 16px;cursor:pointer;white-space:nowrap}
-#pv .vr:hover{background:rgba(255,255,255,.22)}
-#pv .rm{line-height:0;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
-#pv .rm svg{display:block;width:100%;height:auto}
