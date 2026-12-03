@@ -57,8 +57,8 @@ btn.disabled=true;say("Envoi en cours…","");
 var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},15000);
 fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:"30ab2660-7a87-4e30-9b94-b8340687012c",name:name,email:mail,replyto:mail,subject:sub||"Message depuis romainmalet.com",from_name:"romainmalet.com",message:msg}),signal:ctl?ctl.signal:undefined})
 .then(function(r){return r.json().catch(function(){return{}})})
-.then(function(d){clearTimeout(tm);if(d&&(d.success===true||d.success==="true")){try{localStorage.setItem("rm_cf",String(Date.now()))}catch(x){}say("Merci, ton message est bien envoyé. Je te réponds dès que possible.","ok");f.reset();newQ();t0=Date.now()}else{say("L'envoi a échoué. Tu peux réessayer dans un instant ou m'écrire directement à "+TO+".","er")}})
-.catch(function(){clearTimeout(tm);say("L'envoi a échoué. Tu peux réessayer dans un instant ou m'écrire directement à "+TO+".","er")})
+.then(function(d){clearTimeout(tm);if(d&&(d.success===true||d.success==="true")){try{localStorage.setItem("rm_cf",String(Date.now()))}catch(x){}say("Merci, ton message est bien envoyé. Je te réponds dès que possible.","ok");f.reset();newQ();t0=Date.now()}else{console.warn("Web3Forms",d);say("L'envoi a échoué ("+((d&&d.message)||"réponse inattendue")+"). Tu peux réessayer dans un instant ou m'écrire directement à "+TO+".","er")}})
+.catch(function(err){clearTimeout(tm);console.warn("Web3Forms",err);say("L'envoi a échoué ("+((err&&err.name)||"erreur réseau")+"). Tu peux réessayer dans un instant ou m'écrire directement à "+TO+".","er")})
 .then(function(){btn.disabled=false});});
 })()
 ;
