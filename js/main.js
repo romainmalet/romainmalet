@@ -70,20 +70,22 @@ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":
 var SHOP={
   email:"romain.malet@gmail.com",
   tirages:[
-    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)",  prix:69, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
-    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)",  prix:90, lien:""},
-    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)",  prix:139, lien:""}
+    {id:"a4",   type:"tirage", label:"Tirage A4 (21 × 29,7 cm)",  prix:69, w:210,h:297,marge:15, lien:"https://buy.stripe.com/test_3cI5kw0bvgcdekW04m1VK00"},
+    {id:"a3",   type:"tirage", label:"Tirage A3 (29,7 × 42 cm)",  prix:90, w:297,h:420,marge:30, lien:""},
+    {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)",  prix:139, w:420,h:594,marge:30, lien:""}
   ],
   numerique:[
-    {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", prix:15, lien:""},
-    {id:"pro",  type:"numerique", label:"Fichier HD — usage commercial", prix:null}
+    {id:"perso",type:"numerique", label:"Fichier HD — usage personnel", prix:25, lien:""},
+    {id:"pro",  type:"numerique", label:"Fichier HD — usage commercial", prix:null, depuis:60}
   ]
 };
 /* ======================================================================= */
 var b=document.body,v=document.getElementById("bqv"),cur="tout";
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function eur(p){return p==null?"Sur devis":(p%1?p.toFixed(2).replace(".",","):p)+" €"}
-function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{id:slug(a.dataset.t),t:a.dataset.t,src:a.querySelector("img").src}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i})}
+function ptxt(o){return o.prix==null?(o.depuis?"À partir de "+eur(o.depuis):"Sur devis"):eur(o.prix)}
+function mat(o,ar){if(!o||!o.marge)return null;var sw=ar>=1?o.h:o.w,r=o.marge/sw;return{p:r*100,k:2*r+(1-2*r)/ar}}
+function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{id:slug(a.dataset.t),t:a.dataset.t,src:a.querySelector("img").src,ar:(+a.querySelector("img").getAttribute("width")||3)/(+a.querySelector("img").getAttribute("height")||2)}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i})}
 var stripeP=null,ckout=null;
 function closePay(){var m=document.getElementById("pay");if(m)m.classList.remove("on");document.body.style.overflow="";if(ckout){try{ckout.destroy()}catch(x){}ckout=null}var e=document.getElementById("payc");if(e)e.innerHTML=""}
 function payModal(){var m=document.getElementById("pay");if(m)return m;m=document.createElement("div");m.id="pay";m.innerHTML='<div class="pb"><button type="button" class="px" aria-label="Fermer">×</button><div id="payc"></div></div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)closePay()});m.querySelector(".px").onclick=closePay;document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay()});return m}
@@ -152,23 +154,28 @@ var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 function preview(photo,o,add){
   var p=document.getElementById("pv");if(p)p.remove();
   p=document.createElement("div");p.id="pv";
-  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><img alt=""><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
-  var im=p.querySelector("img");im.src=photo.src;im.alt=photo.t;p.querySelector("b").textContent=photo.t;p.querySelector("span").textContent=o.label+(o.prix!=null?" · "+eur(o.prix):"");
+  p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b><span></span></div><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div>';
+  var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.alt=photo.t;p.querySelector("b").textContent=photo.t;
+  p.querySelector("span").textContent=o.label+" · "+ptxt(o)+(o.marge?" · marge blanche "+o.marge+" mm":"");
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k);vf.style.width=Math.max(120,Math.round(w))+"px"}
+  if(mt){vf.classList.add("mat");vf.style.padding=mt.p+"%"}
   var va=p.querySelector(".va");if(o.prix==null)va.style.display="none";
-  function close(){p.remove();document.removeEventListener("keydown",key);document.body.style.overflow=""}
+  function close(){p.remove();document.removeEventListener("keydown",key);removeEventListener("resize",fit);document.body.style.overflow=""}
   function key(e){if(e.key==="Escape")close()}
-  p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx"))close()});
+  p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   va.onclick=function(){add();va.innerHTML=OK;setTimeout(function(){va.innerHTML=BAG},1400)};
+  fit();addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
 }
 function card(photo,opts,kind,desc){
   var c=document.createElement("article");c.className="pc";c.dataset.id=photo.id;
-  c.innerHTML='<div class="im"><img alt="" loading="lazy"></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button><button type="button" class="by"></button></span></div></div>';
+  c.innerHTML='<div class="im"><div class="fr"><img alt="" loading="lazy"></div></div><div class="bd"><h3></h3>'+(desc?'<p class="ds"></p>':'')+(opts.length>1?'<select aria-label="Format"></select>':'')+'<div class="ft"><span class="pr"></span><span class="bs"><button type="button" class="ad" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button><button type="button" class="by"></button></span></div></div>';
   c.querySelector("img").src=photo.src;c.querySelector("img").alt=photo.t;c.querySelector("h3").textContent=photo.t;if(desc)c.querySelector(".ds").textContent=desc;
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=eur(o().prix);if(o().type==="tirage"&&o().prix!=null){var sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
+  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse · marge blanche "+o().marge+" mm";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="sur devis";pr.appendChild(sm)}
+    var im=c.querySelector(".im"),fr=c.querySelector(".fr"),mt=mat(o(),photo.ar);if(mt){im.classList.add("mat");fr.style.padding=mt.p+"%";fr.style.setProperty("--k",mt.k.toFixed(4))}else{im.classList.remove("mat");fr.style.padding="";fr.style.removeProperty("--k")}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
   var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),function(){addCart(photo,o())})};
