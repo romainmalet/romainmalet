@@ -1031,3 +1031,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 /* Loupe haute qualité */
 .lupe{position:fixed;z-index:140;display:none;border-radius:50%;pointer-events:none;background-repeat:no-repeat;background-color:#2a2a2c;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.18),0 14px 36px -8px rgba(0,0,0,.5)}
 #pv .vf img{cursor:none}
+
+/* Liste de formats : une seule ligne, texte tronqué proprement si trop étroit */
+#boutique .pc select{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media (max-width:600px){#boutique .pc select{font-size:12px;padding-right:1.8em}}
