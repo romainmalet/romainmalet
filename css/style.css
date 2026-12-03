@@ -1035,3 +1035,5 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 /* Liste de formats : une seule ligne, texte tronqué proprement si trop étroit */
 #boutique .pc select{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media (max-width:600px){#boutique .pc select{font-size:12px;padding-right:1.8em}}
+/* Page À propos : fond en relief de carte, très atténué */
+body.ap #cx{background:linear-gradient(rgba(236,235,231,.92),rgba(236,235,231,.92)),url(../assets/img/fond-relief.jpg) center/cover fixed #ecebe7!important}
