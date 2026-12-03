@@ -989,6 +989,6 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 
 /* Chiffre du panier : même clignotement coloré que la loupe à l'ouverture du site, sans halo */
 #ig #cn{font-weight:300}
-#ig #cn.blk{animation:lpn 1.5s ease-in-out 3}
+#ig #cn.blk{animation:lpn 1.5s ease-in-out infinite}
 @keyframes lpn{0%,100%{color:#1d1d1f;transform:translate(-50%,-50%) scale(1)}18%{color:#FF7A00;transform:translate(-50%,-50%) scale(1.2)}36%{color:#FF1F6E;transform:translate(-50%,-50%) scale(1.2)}54%{color:#B01CFF;transform:translate(-50%,-50%) scale(1.2)}72%{color:#0A8CFF;transform:translate(-50%,-50%) scale(1.2)}88%{color:#FF7A00;transform:translate(-50%,-50%) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){#ig #cn.blk{animation:none}}
