@@ -1018,3 +1018,7 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 @media (max-width:600px){#boutique{padding-left:16px;padding-right:16px}#boutique .pc .ft button.ad{width:42px;height:42px}#boutique .pc .ft button.ad svg{width:27px;height:27px}}
 /* Photos : pas de glisser, de sélection ni de menu d'appui long */
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* Bouton sac des cartes : trait fin, nombre d'exemplaires au centre */
+#boutique .pc .ft button.ad{position:relative}
+#boutique .pc .ft button.ad .n{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:300 14px/1 -apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;font-style:normal;color:#1d1d1f;pointer-events:none}
