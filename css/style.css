@@ -987,8 +987,8 @@ body.bq:not(.scr) header{background:#fff!important;-webkit-backdrop-filter:none!
 /* Panier : verre liquide plus lisible (liseré, reflets, flou) */
 #ig{background:rgba(255,255,255,.18)!important;-webkit-backdrop-filter:saturate(200%) blur(20px) brightness(1.08)!important;backdrop-filter:saturate(200%) blur(20px) brightness(1.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 18px rgba(255,255,255,.3),0 10px 28px -6px rgba(0,0,0,.28)!important}
 
-/* Chiffre du panier : même clignotement coloré que la loupe à l'ouverture du site, sans halo */
-#ig #cn{font-weight:300}
-#ig #cn.blk{animation:lpn 1.5s ease-in-out infinite}
-@keyframes lpn{0%,100%{color:#1d1d1f;transform:translate(-50%,-50%) scale(1)}18%{color:#FF7A00;transform:translate(-50%,-50%) scale(1.2)}36%{color:#FF1F6E;transform:translate(-50%,-50%) scale(1.2)}54%{color:#B01CFF;transform:translate(-50%,-50%) scale(1.2)}72%{color:#0A8CFF;transform:translate(-50%,-50%) scale(1.2)}88%{color:#FF7A00;transform:translate(-50%,-50%) scale(1.1)}}
-@media (prefers-reduced-motion:reduce){#ig #cn.blk{animation:none}}
+/* Panier rempli : contour fin qui clignote en couleurs comme la loupe (sans halo) ; chiffre de la couleur du sac */
+#ig #cn{color:inherit!important;font-weight:400}
+#ig.has::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid #FF7A00;pointer-events:none;animation:lpr 1.5s ease-in-out infinite}
+@keyframes lpr{0%,100%{border-color:rgba(166,166,172,.6)}18%{border-color:#FF7A00}36%{border-color:#FF1F6E}54%{border-color:#B01CFF}72%{border-color:#0A8CFF}88%{border-color:#FF7A00}}
+@media (prefers-reduced-motion:reduce){#ig.has::after{animation:none}}
