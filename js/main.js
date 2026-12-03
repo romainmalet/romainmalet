@@ -212,14 +212,14 @@ document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName=
 })();
 
 ;(function(){/* Loupe haute qualité sur les photos de la lightbox et de l'aperçu boutique */
-var lens=null,L=300;
+var lens=null,L=240;
 function mk(){if(lens)return lens;lens=document.createElement("div");lens.className="lupe";document.body.appendChild(lens);return lens}
 function hide(){if(lens)lens.style.display="none"}
 function show(img,cx,cy,touch){
   var r=img.getBoundingClientRect();if(!r.width||!img.naturalWidth)return;
   if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom){hide();return}
-  var l=mk(),s=innerWidth<700?200:L,z=Math.max(2.2,img.naturalWidth/r.width),x=cx-r.left,y=cy-r.top,ly=touch?cy-s-26:cy-s/2;
-  l.style.cssText="display:block;width:"+s+"px;height:"+s+"px;left:"+(cx-s/2)+"px;top:"+ly+"px;background-image:url('"+(img.currentSrc||img.src)+"');background-size:"+(r.width*z)+"px "+(r.height*z)+"px;background-position:"+(s/2-x*z)+"px "+(s/2-y*z)+"px";
+  var l=mk(),s=innerWidth<700?170:L,z=Math.max(2.2,img.naturalWidth/r.width),x=cx-r.left,y=cy-r.top,ly=touch?cy-s-26:cy-s/2;
+  l.style.cssText="display:block;width:"+s+"px;height:"+s+"px;left:"+(cx-s/2)+"px;top:"+ly+"px;background-image:url('"+(img.currentSrc||img.src)+"');background-size:"+(r.width*z)+"px "+(r.height*z)+"px;background-position:"+Math.min(0,Math.max(s-r.width*z,s/2-x*z))+"px "+Math.min(0,Math.max(s-r.height*z,s/2-y*z))+"px";
 }
 window.attachLoupe=function(img){
   if(img._lp)return;img._lp=1;
