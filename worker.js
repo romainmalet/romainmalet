@@ -8,8 +8,7 @@
 const PRODUITS = {
   a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  prix: 69, livraison: true, marge: "marge blanche de 15 mm" },
   a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  prix: 90, livraison: true, marge: "marge blanche de 30 mm" },
-  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true, marge: "marge blanche de 30 mm" },
-  perso: { nom: "Fichier HD — usage personnel", prix: 25, livraison: false }
+  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  prix: 139, livraison: true, marge: "marge blanche de 30 mm" }
 };
 /* Frais de port en euros, ajoutés aux tirages (0 = livraison offerte). À régler. */
 const FRAIS_DE_PORT_EUR = 0;
@@ -75,26 +74,13 @@ export default {
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
       }
 
-      /* Fichier HD personnel : case « J'accepte les conditions » dans le paiement ; Stripe garde la preuve (date, e-mail, commande).
-         Demande que l'adresse des conditions soit renseignée dans Stripe (Paramètres > Informations légales). */
-      const avecConsent = lignes.some((l) => l.id === "perso");
-      const corps = new URLSearchParams(p);
-      if (avecConsent) {
-        corps.set("consent_collection[terms_of_service]", "required");
-        corps.set("custom_text[terms_of_service_acceptance][message]", "J'accepte les [conditions de licence](" + url.origin + "/conditions) : usage personnel et non commercial uniquement.");
-      }
       const envoyer = (body) => fetch("https://api.stripe.com/v1/checkout/sessions", {
         method: "POST",
         headers: { "Authorization": "Bearer " + env.STRIPE_SECRET_KEY, "Content-Type": "application/x-www-form-urlencoded" },
         body
       });
-      let r = await envoyer(corps);
-      let s = await r.json();
-      /* Si l'adresse des conditions n'est pas encore réglée dans Stripe, on ne bloque pas la vente. */
-      if (!r.ok && avecConsent && /terms of service/i.test((s.error && s.error.message) || "")) {
-        r = await envoyer(p);
-        s = await r.json();
-      }
+      const r = await envoyer(p);
+      const s = await r.json();
       if (!r.ok) return json({ error: (s.error && s.error.message) || "Erreur Stripe" }, 502);
       return json({ clientSecret: s.client_secret });
     }
