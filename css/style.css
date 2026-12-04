@@ -1081,3 +1081,4 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #lic .lg{display:block;width:100%;font:inherit;font-size:15px;padding:.8em 1.5em;border:0;border-radius:980px;background:#1d1d1f;color:#fff;cursor:pointer}
 #lic .lg:disabled{opacity:.3;cursor:not-allowed}
 #lic .lc{display:block;margin:8px auto 0;font:inherit;font-size:15px;color:#0071e3;background:none;border:0;padding:.6em 1em;cursor:pointer}
+#lic .lq a{color:#0071e3;text-decoration:none;white-space:nowrap}
