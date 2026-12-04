@@ -1066,8 +1066,8 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 @media (max-width:699px){#pv .vb{grid-template-columns:1fr;justify-items:center;min-width:0}#pv .vt{justify-self:center;max-width:100%}#pv .vc{justify-self:stretch;justify-content:flex-end}}
 #pv .vsel{white-space:nowrap}
 @media (max-width:699px){#pv .vc{width:100%}#pv .vsel{flex:1 1 auto;max-width:none;font-size:13px;padding:0 2.2em 0 1em;background-position:right .7em center}}
-/* Citation de la page À propos : écriture lettre par lettre */
-#contact h2 span.l{display:inline;opacity:0}
-#contact.v h2 span.l{animation:wl .55s ease forwards;animation-delay:calc(var(--i) * 52ms + .8s)}
-@keyframes wl{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
-@media (prefers-reduced-motion:reduce){#contact h2 span.l{opacity:1;animation:none!important}}
+/* Citation de la page À propos : chaque lettre se trace de gauche à droite, comme un trait de plume */
+#contact h2 span.l{display:inline;clip-path:inset(-40% 100% -40% -40%)}
+#contact.v h2 span.l{animation:wl .5s cubic-bezier(.45,.05,.55,.95) forwards;animation-delay:calc(var(--i) * 60ms + .8s)}
+@keyframes wl{from{clip-path:inset(-40% 100% -40% -40%)}to{clip-path:inset(-40% -80% -40% -40%)}}
+@media (prefers-reduced-motion:reduce){#contact h2 span.l{clip-path:none;animation:none!important}}
