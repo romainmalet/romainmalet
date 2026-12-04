@@ -100,7 +100,9 @@ function embedded(items){
     });
   });
 }
-function item(photo,opt,q){return{produit:opt.id,photo:photo.id,titre:photo.t,image:photo.src,qty:q||1}}
+var LICV="2026-12-04",LICAT={};
+function item(photo,opt,q){var r={produit:opt.id,photo:photo.id,titre:photo.t,image:photo.src,qty:q||1};if(opt.type==="numerique"){r.lic=LICAT[opt.id]||"";r.licv=LICV}return r}
+function licLine(opt){var t=LICAT[opt.id];if(!t)return "";return "\n"+(opt.prix==null?"Conditions de la licence commerciale lues le ":"Licence d'usage personnel et non commercial acceptée le ")+t+" (texte v"+LICV+")"}
 function buy(kind,photo,opt){
   if(opt.prix!=null&&opt.id){embedded([item(photo,opt)]).catch(function(){closePay();buyFallback(kind,photo,opt)});return}
   buyFallback(kind,photo,opt)
@@ -132,7 +134,11 @@ function openCart(){
     var t=document.createElement("div");t.className="ctt";t.innerHTML="<span>Total</span><b></b>";t.querySelector("b").textContent=eur(cartTotal());w.appendChild(t);
     if(CART.some(function(i){return optById(i.produit).type==="tirage"})){var s=document.createElement("p");s.className="cs";s.textContent="Livraison incluse pour les tirages.";w.appendChild(s)}
     var pb=document.createElement("button");pb.type="button";pb.className="cg";pb.textContent="Payer";
-    pb.onclick=function(){embedded(CART.map(function(i){return{produit:i.produit,photo:i.photo,titre:i.titre,image:i.image,qty:i.qty}})).catch(function(){closePay();cartMail()})};
+    pb.onclick=function(){
+      function pay(){embedded(CART.map(function(i){return{produit:i.produit,photo:i.photo,titre:i.titre,image:i.image,qty:i.qty,lic:i.lic||"",licv:i.licv||""}})).catch(function(){closePay();cartMail()})}
+      var need=[];CART.forEach(function(i){var o=optById(i.produit);if(o.type==="numerique"&&!i.lic&&need.indexOf(o.id)<0)need.push(o.id)});
+      (function next(){if(!need.length)return pay();var o=optById(need.shift());licModal(o,function(){CART.forEach(function(i){if(i.produit===o.id&&!i.lic){i.lic=LICAT[o.id];i.licv=LICV}});saveCart();next()})})()
+    };
     w.appendChild(pb);
     var lk=document.createElement("button");lk.type="button";lk.className="cl";lk.textContent="Continuer mes achats";lk.onclick=function(){closePay();open()};w.appendChild(lk);
   }
@@ -140,14 +146,14 @@ function openCart(){
 }
 function cartMail(){
   var what=CART.map(function(i){var o=optById(i.produit);return "- "+i.titre+" — "+o.label+" × "+i.qty+" ("+eur(o.prix*i.qty)+")"}).join("\n");
-  var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Commande — panier")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nTotal : "+eur(cartTotal())+"\n\nNom :\nAdresse de livraison :\n\nMerci !");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
+  var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Commande — panier")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nTotal : "+eur(cartTotal())+(CART.some(function(i){return i.lic})?"\n\nLicence fichier HD (usage personnel et non commercial) acceptée le "+CART.filter(function(i){return i.lic})[0].lic+" (texte v"+LICV+")":"")+"\n\nNom :\nAdresse de livraison :\n\nMerci !");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
 }
 function buyFallback(kind,photo,opt){
   var ref=(kind+"__"+opt.id+(photo?"__"+photo.id:"")).slice(0,200);
   if(opt.lien){var u=opt.lien+(opt.lien.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(ref);window.open(u,"_blank","noopener");return}
   var what=(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nPrix : "+eur(opt.prix)+"\nRéférence : "+ref;
   var sub=opt.prix==null?"Demande de devis — "+(photo?photo.t:opt.label):"Commande — "+(photo?photo.t:(opt.titre||opt.label));
-  var body="Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
+  var body="Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+licLine(opt)+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
 var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=\"1.2\" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -176,7 +182,7 @@ function licModal(o,done){
   function shut(){m.remove();document.removeEventListener("keydown",kd,true)}
   function kd(e){if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();shut()}}
   ck.onchange=function(){go.disabled=!ck.checked};
-  go.onclick=function(){if(!ck.checked)return;shut();done()};
+  go.onclick=function(){if(!ck.checked)return;LICAT[o.id]=new Date().toISOString();shut();done()};
   m.querySelector(".lc").onclick=shut;
   m.addEventListener("click",function(e){if(e.target===m)shut()});
   document.addEventListener("keydown",kd,true);document.body.appendChild(m);ck.focus({preventScroll:true})
