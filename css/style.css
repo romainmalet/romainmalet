@@ -1071,3 +1071,4 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #contact.v h2 span.l{animation:wl .5s cubic-bezier(.45,.05,.55,.95) forwards;animation-delay:calc(var(--i) * 60ms + .8s)}
 @keyframes wl{from{clip-path:inset(-40% 100% -40% -40%)}to{clip-path:inset(-40% -80% -40% -40%)}}
 @media (prefers-reduced-motion:reduce){#contact h2 span.l{clip-path:none;animation:none!important}}
+#boutique .pc .ft button .dl{width:1.05em;height:1.05em;margin:-.15em .4em -.15em 0;vertical-align:-.2em}

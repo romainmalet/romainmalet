@@ -75,7 +75,7 @@ var SHOP={
     {id:"a2",   type:"tirage", label:"Tirage A2 (42 × 59,4 cm)", court:"A2 · 42 × 59,4 cm",  prix:139, w:420,h:594,marge:30,min:4500, lien:""}
   ],
   numerique:[
-    {id:"hd",type:"numerique", label:"Fichier HD — sur demande", court:"HD · sur demande", prix:null}
+    {id:"hd",type:"numerique", label:"Téléchargement HD (haute définition)", court:"↓ Fichier HD", prix:null}
   ]
 };
 /* ======================================================================= */
@@ -184,7 +184,7 @@ function card(photo,opts,kind,desc){
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.court||o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="envoi par e-mail";pr.appendChild(sm)}bt.textContent=o().prix==null?"Demander":"Acheter";ad.style.display=o().prix==null?"none":""}
+  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="envoyé par e-mail après ta demande";pr.appendChild(sm)}if(o().prix==null){bt.innerHTML='<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>Demander'}else bt.textContent="Acheter";ad.style.display=o().prix==null?"none":""}
   function ub(){var n=CART.reduce(function(s,i){return s+(i.photo===photo.id?i.qty:0)},0);ad.innerHTML=BAG+(n?'<i class="n">'+n+'</i>':'')}
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
