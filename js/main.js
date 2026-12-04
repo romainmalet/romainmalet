@@ -145,12 +145,31 @@ function cartMail(){
 function buyFallback(kind,photo,opt){
   var ref=(kind+"__"+opt.id+(photo?"__"+photo.id:"")).slice(0,200);
   if(opt.lien){var u=opt.lien+(opt.lien.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(ref);window.open(u,"_blank","noopener");return}
+  if(opt.prix==null){
+    var mb="Bonjour Romain,\n\nJe souhaite obtenir une licence d'usage professionnel pour la photo suivante :\n\n"+(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nRéférence : "+ref+"\n\nMes informations :\nNom et prénom :\nSociété :\nAdresse de la société :\nN° SIRET ou de TVA :\nTéléphone :\n\nUtilisation prévue (site, publicité, édition, produit à vendre…) :\nDurée et pays souhaités :\n\nMerci de m'envoyer un devis. Je comprends que la licence fera l'objet d'un contrat à signer avant l'envoi du fichier.\n\nCordialement,";
+    var am=document.createElement("a");am.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Demande de devis — "+(photo?photo.t:opt.label)+" (usage professionnel)")+"&body="+encodeURIComponent(mb);am.target="_blank";am.rel="noopener";document.body.appendChild(am);am.click();am.remove();return
+  }
   var what=(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nPrix : "+eur(opt.prix)+"\nRéférence : "+ref;
   var sub=opt.prix==null?"Demande de devis — "+(photo?photo.t:opt.label):"Commande — "+(photo?photo.t:(opt.titre||opt.label));
   var body="Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
 var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=\"1.2\" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+/* ---------- Fichier HD personnel : courte acceptation avant l'ajout au panier ---------- */
+function persoAccept(done){
+  var old=document.getElementById("lic");if(old)old.remove();
+  var m=document.createElement("div");m.id="lic";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Fichier HD, usage personnel");
+  m.innerHTML='<div class="lb"><h3>Fichier HD · usage personnel</h3><p class="lq">Ton achat donne un droit d\'usage personnel et non commercial sur cette photo, pour toi seul. Tu peux l\'imprimer pour toi, l\'utiliser en fond d\'écran ou la partager sans but commercial en citant « © Romain Malet ». Tu ne peux pas la revendre, la donner, ni l\'utiliser pour une activité commerciale ou une publicité. Romain Malet reste l\'auteur de la photo.</p><label class="lk"><input type="checkbox"><span>J\'ai compris et j\'accepte : usage personnel et non commercial uniquement.</span></label><button type="button" class="lg" disabled>Accepter et ajouter au panier</button><button type="button" class="lc">Annuler</button></div>';
+  var ck=m.querySelector("input"),go=m.querySelector(".lg");
+  function shut(){m.remove();document.removeEventListener("keydown",kd,true)}
+  function kd(e){if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();shut()}}
+  ck.onchange=function(){go.disabled=!ck.checked};
+  go.onclick=function(){if(!ck.checked)return;shut();done()};
+  m.querySelector(".lc").onclick=shut;
+  m.addEventListener("click",function(e){if(e.target===m)shut()});
+  document.addEventListener("keydown",kd,true);document.body.appendChild(m);ck.focus({preventScroll:true})
+}
+function gate(o,fn){if(o&&o.id==="perso")persoAccept(fn);else fn()}
 function preview(photo,o,opts,add){
   var p=document.getElementById("pv");if(p)p.remove();
   p=document.createElement("div");p.id="pv";
@@ -166,7 +185,7 @@ function preview(photo,o,opts,add){
   function key(e){if(e.key==="Escape")close()}
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   /* Panier : ajoute le format choisi dans la liste, puis retour à la galerie de la boutique */
-  va.onclick=function(){add(buyOpts[+sel.value]);va.innerHTML=OK;setTimeout(close,700)};
+  va.onclick=function(){var x=buyOpts[+sel.value];gate(x,function(){add(x);va.innerHTML=OK;setTimeout(close,700)})};
   vr.onclick=function(){sc=!sc;if(sc){vs.replaceChildren(rm);vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()};
   var noSit=false;ri.onerror=function(){noSit=true;vr.style.display="none"};
   function setFmt(){var x=buyOpts[+sel.value];mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&!noSit;vr.style.display=t?"":"none";if(!t&&sc){sc=false;vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
@@ -185,9 +204,9 @@ function card(photo,opts,kind,desc){
   function ub(){var n=CART.reduce(function(s,i){return s+(i.photo===photo.id?i.qty:0)},0);ad.innerHTML=BAG+(n?'<i class="n">'+n+'</i>':'')}
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
-  bt.onclick=function(){buy(o().type||kind,photo,o())};
+  bt.onclick=function(){var x=o();gate(x,function(){buy(x.type||kind,photo,x)})};
   var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),opts,function(x){addCart(photo,x)})};
-  ad.onclick=function(){addCart(photo,o())};
+  ad.onclick=function(){var x=o();gate(x,function(){addCart(photo,x)})};
   return c;
 }
 function render(){

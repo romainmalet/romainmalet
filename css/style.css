@@ -1071,3 +1071,13 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #contact.v h2 span.l{animation:wl .5s cubic-bezier(.45,.05,.55,.95) forwards;animation-delay:calc(var(--i) * 60ms + .8s)}
 @keyframes wl{from{clip-path:inset(-40% 100% -40% -40%)}to{clip-path:inset(-40% -80% -40% -40%)}}
 @media (prefers-reduced-motion:reduce){#contact h2 span.l{clip-path:none;animation:none!important}}
+/* Fichier HD personnel : courte acceptation */
+#lic{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px);background:rgba(20,20,22,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:pvin .2s ease}
+#lic .lb{width:min(460px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:#1d1d1f;border-radius:20px;padding:clamp(18px,3vw,26px);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font-size:14.5px;line-height:1.45}
+#lic h3{margin:0 0 12px;font-size:20px;font-weight:600;letter-spacing:-.015em}
+#lic .lq{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#f6f6f8;font-size:14px;color:#3a3a3c}
+#lic .lk{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;cursor:pointer;font-size:14px}
+#lic .lk input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#1d1d1f}
+#lic .lg{display:block;width:100%;font:inherit;font-size:15px;padding:.8em 1.5em;border:0;border-radius:980px;background:#1d1d1f;color:#fff;cursor:pointer}
+#lic .lg:disabled{opacity:.3;cursor:not-allowed}
+#lic .lc{display:block;margin:8px auto 0;font:inherit;font-size:15px;color:#0071e3;background:none;border:0;padding:.6em 1em;cursor:pointer}
