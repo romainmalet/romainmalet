@@ -1072,3 +1072,5 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 @keyframes wl{from{clip-path:inset(-40% 100% -40% -40%)}to{clip-path:inset(-40% -80% -40% -40%)}}
 @media (prefers-reduced-motion:reduce){#contact h2 span.l{clip-path:none;animation:none!important}}
 #boutique .pc .ft button .dl{width:1.05em;height:1.05em;margin:-.15em .4em -.15em 0;vertical-align:-.2em}
+/* Mobile : une photo par ligne dans la boutique */
+@media (max-width:600px){#boutique .pg{grid-template-columns:minmax(0,1fr);gap:20px}#boutique .pc h3{font-size:16px}#boutique .pc select{font-size:14px;padding:.65em .8em}#boutique .pc .pr{font-size:17px}#boutique .pc .ft button{font-size:15px;padding:.65em 1.1em}#boutique .pc .bd{padding:14px;gap:12px}}
