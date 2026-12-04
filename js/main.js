@@ -151,37 +151,6 @@ function buyFallback(kind,photo,opt){
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
 var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=\"1.2\" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-/* ---------- Licence des fichiers HD : à lire et confirmer avant l'ajout au panier ---------- */
-var LIC={
-  perso:{t:"Fichier HD · usage personnel",
-    ok:["Imprimer la photo pour toi, l'encadrer, l'offrir imprimée à un proche.","L'utiliser comme fond d'écran ou l'ajouter à tes albums personnels.","La partager sur tes réseaux personnels, en citant « © Romain Malet »."],
-    no:["La vendre, la revendre ou la donner à d'autres sous forme de fichier.","L'utiliser pour une entreprise, un site ou une publicité, même gratuite.","La mettre sur un produit à vendre (poster, carte, tasse, vêtement…).","Dire que tu en es l'auteur ou retirer la mention de l'auteur."],
-    base:"Tu achètes un droit d'utiliser la photo, pas la photo elle-même. Romain Malet reste l'auteur et garde tous ses droits d'auteur (Code de la propriété intellectuelle). Ta licence est personnelle : elle n'est valable que pour toi, elle n'est pas exclusive et ne peut pas être transmise à quelqu'un d'autre.",
-    chk:"J'ai lu et j'accepte ces conditions d'usage personnel et non commercial.",go:"Confirmer et ajouter au panier"},
-  pro:{t:"Fichier HD · usage commercial",
-    ok:["Utiliser la photo pour ton activité : site, publicité, brochure, packaging, édition, produits à vendre.","Le cadre précis est fixé dans un devis : support, durée, territoire et nombre d'exemplaires."],
-    no:["Utiliser la photo en dehors de ce qui est écrit dans le devis.","Revendre ou redistribuer le fichier lui-même.","Céder la licence à un tiers sans l'accord écrit de Romain Malet."],
-    base:"L'usage commercial est une licence écrite, accordée sur devis. Le prix dépend de l'usage prévu. Elle ne prend effet qu'après accord écrit et paiement. Romain Malet reste l'auteur et garde ses droits d'auteur : la licence ne les transfère pas. Il peut demander la mention « © Romain Malet » selon le devis.",
-    chk:"J'ai compris que l'usage commercial fait l'objet d'une licence écrite, accordée sur devis.",go:"Confirmer et demander un devis"}
-};
-function licModal(o,done){
-  var L=LIC[o.id]||LIC.perso,old=document.getElementById("lic");if(old)old.remove();
-  var m=document.createElement("div");m.id="lic";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",L.t);
-  m.innerHTML='<div class="lb"><h3></h3><p class="lh">À lire avant de continuer</p><div class="ls"><b>Tu peux</b><ul class="lo"></ul></div><div class="ls"><b>Tu ne peux pas</b><ul class="ln"></ul></div><p class="lq"></p><label class="lk"><input type="checkbox" id="lic-ok"><span></span></label><button type="button" class="lg" disabled></button><button type="button" class="lc">Annuler</button></div>';
-  m.querySelector("h3").textContent=L.t;
-  L.ok.forEach(function(t){var li=document.createElement("li");li.textContent=t;m.querySelector(".lo").appendChild(li)});
-  L.no.forEach(function(t){var li=document.createElement("li");li.textContent=t;m.querySelector(".ln").appendChild(li)});
-  m.querySelector(".lq").textContent=L.base;m.querySelector(".lk span").textContent=L.chk;
-  var ck=m.querySelector("input"),go=m.querySelector(".lg");go.textContent=L.go;
-  function shut(){m.remove();document.removeEventListener("keydown",kd,true)}
-  function kd(e){if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();shut()}}
-  ck.onchange=function(){go.disabled=!ck.checked};
-  go.onclick=function(){if(!ck.checked)return;shut();done()};
-  m.querySelector(".lc").onclick=shut;
-  m.addEventListener("click",function(e){if(e.target===m)shut()});
-  document.addEventListener("keydown",kd,true);document.body.appendChild(m);ck.focus({preventScroll:true})
-}
-function gate(o,fn){if(o&&o.type==="numerique")licModal(o,fn);else fn()}
 function preview(photo,o,opts,add){
   var p=document.getElementById("pv");if(p)p.remove();
   p=document.createElement("div");p.id="pv";
@@ -197,7 +166,7 @@ function preview(photo,o,opts,add){
   function key(e){if(e.key==="Escape")close()}
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   /* Panier : ajoute le format choisi dans la liste, puis retour à la galerie de la boutique */
-  va.onclick=function(){var x=buyOpts[+sel.value];gate(x,function(){add(x);va.innerHTML=OK;setTimeout(close,700)})};
+  va.onclick=function(){add(buyOpts[+sel.value]);va.innerHTML=OK;setTimeout(close,700)};
   vr.onclick=function(){sc=!sc;if(sc){vs.replaceChildren(rm);vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()};
   var noSit=false;ri.onerror=function(){noSit=true;vr.style.display="none"};
   function setFmt(){var x=buyOpts[+sel.value];mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&!noSit;vr.style.display=t?"":"none";if(!t&&sc){sc=false;vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
@@ -216,9 +185,9 @@ function card(photo,opts,kind,desc){
   function ub(){var n=CART.reduce(function(s,i){return s+(i.photo===photo.id?i.qty:0)},0);ad.innerHTML=BAG+(n?'<i class="n">'+n+'</i>':'')}
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
-  bt.onclick=function(){var x=o();gate(x,function(){buy(x.type||kind,photo,x)})};
+  bt.onclick=function(){buy(o().type||kind,photo,o())};
   var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),opts,function(x){addCart(photo,x)})};
-  ad.onclick=function(){var x=o();gate(x,function(){addCart(photo,x)})};
+  ad.onclick=function(){addCart(photo,o())};
   return c;
 }
 function render(){
