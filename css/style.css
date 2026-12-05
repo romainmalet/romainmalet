@@ -1094,4 +1094,5 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 @keyframes lha{0%,10%,90%,100%{opacity:.25}45%,55%{opacity:1}}
 @keyframes lhb{0%,10%,90%,100%{opacity:1}45%,55%{opacity:.25}}
 #lh:not(.on){transition-duration:1.4s}@media (pointer:coarse){#lp,#ln{display:none!important}}
-@media (pointer:coarse){#lb{padding-top:84px}}
+@media (pointer:coarse){#lb{padding:84px 0 24px}}
+#lb{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(30px) saturate(1.15);backdrop-filter:blur(30px) saturate(1.15)}#lb .st img{box-sizing:content-box;background:#fff;box-shadow:0 22px 60px -22px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.05)}
