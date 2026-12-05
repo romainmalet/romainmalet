@@ -1115,5 +1115,7 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #lb #lt{display:none!important}
 #contact img{object-position:50% 72%!important}
 @media (max-width:600px){#contact img{object-position:50% 50%!important}#contact .ct{margin-top:40vh!important}}
-#contact:after{background:linear-gradient(rgba(0,0,0,.36),rgba(0,0,0,.36)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 45%)!important}
+#contact:after{background:linear-gradient(rgba(34,35,38,.5),rgba(34,35,38,.5)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 45%)!important}
 #cx .mp,#cx .fm,#cx .sn{margin-top:clamp(56px,8vw,96px)!important}
+#contact img{filter:saturate(.82)}
+body.ap #cx{padding-top:clamp(80px,10vw,144px)!important;padding-bottom:clamp(128px,18vw,260px)!important}
