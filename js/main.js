@@ -111,7 +111,13 @@ function allOpts(){return SHOP.tirages.concat(SHOP.numerique)}
 function optById(id){return allOpts().filter(function(o){return o.id===id})[0]}
 CART=CART.filter(function(i){return i&&optById(i.produit)&&optById(i.produit).prix!=null});
 function saveCart(){try{localStorage.setItem("rm_cart",JSON.stringify(CART))}catch(x){}var n=CART.reduce(function(s,i){return s+i.qty},0),e=document.getElementById("cn");if(e){e.textContent=n;e.classList.toggle("on",n>0)}document.querySelectorAll("#boutique .pc").forEach(function(c){if(c._ub)c._ub()});var l=document.getElementById("ig");if(l){l.setAttribute("aria-label","Panier"+(n?" ("+n+")":""));l.classList.toggle("has",n>0)}}
-function addCart(photo,opt){var f=CART.filter(function(i){return i.produit===opt.id&&i.photo===photo.id})[0];if(f)f.qty=Math.min(10,f.qty+1);else CART.push(item(photo,opt));saveCart();var l=document.getElementById("ig");if(l){l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump")}}
+function flyToCart(src){var l=document.getElementById("ig");if(!l||!src||!src.getBoundingClientRect||!src.src||!l.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return false;var a=src.getBoundingClientRect(),b=l.getBoundingClientRect();if(!a.width||!b.width)return false;
+  var sz=Math.min(150,Math.max(70,Math.min(a.width,a.height))),sx=a.left+a.width/2-sz/2,sy=a.top+a.height/2-sz/2,ex=b.left+b.width/2-sz/2,ey=b.top+b.height/2-sz/2,dx=ex-sx,dy=ey-sy;
+  var f=document.createElement("div");f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;left:"+sx+"px;top:"+sy+"px;width:"+sz+"px;height:"+sz+"px;border-radius:14px;background:#fff url('"+src.src+"') center/cover no-repeat;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:2147483000;pointer-events:none;will-change:transform,opacity";document.body.appendChild(f);
+  var up=Math.min(140,Math.abs(dy)*.35+60);
+  var an=f.animate([{transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1,offset:0},{transform:"translate("+dx*.45+"px,"+(dy*.45-up)+"px) scale(.62) rotate(-6deg)",opacity:1,offset:.45},{transform:"translate("+dx+"px,"+dy+"px) scale(.16) rotate(8deg)",opacity:.35,offset:1}],{duration:760,easing:"cubic-bezier(.5,.05,.7,.9)",fill:"forwards"});
+  an.onfinish=function(){f.remove();l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump")};an.oncancel=function(){f.remove()};return true}
+  function addCart(photo,opt,src){var f=CART.filter(function(i){return i.produit===opt.id&&i.photo===photo.id})[0];if(f)f.qty=Math.min(10,f.qty+1);else CART.push(item(photo,opt));saveCart();if(!flyToCart(src)){var l=document.getElementById("ig");if(l){l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump")}}}
 function cartTotal(){return CART.reduce(function(s,i){return s+optById(i.produit).prix*i.qty},0)}
 function openCart(){
   var mo=payModal(),c=document.getElementById("payc");mo.classList.add("on");document.body.style.overflow="hidden";c.innerHTML="";
@@ -189,8 +195,8 @@ function card(photo,opts,kind,desc){
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
   bt.onclick=function(){buy(o().type||kind,photo,o())};
-  var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),opts,function(x){addCart(photo,x)})};
-  ad.onclick=function(){addCart(photo,o())};
+  var imw=c.querySelector(".im");imw.style.cursor="zoom-in";imw.onclick=function(){preview(photo,o(),opts,function(x){addCart(photo,x,document.querySelector("#pv .vf img")||document.querySelector("#pv .rm img"))})};
+  ad.onclick=function(){addCart(photo,o(),c.querySelector(".im img"))};
   return c;
 }
 function render(){
