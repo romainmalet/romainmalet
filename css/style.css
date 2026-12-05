@@ -1127,7 +1127,7 @@ body.ap #cx{padding-top:clamp(80px,10vw,144px)!important;padding-bottom:clamp(12
 #pv .rm.mk .ins::after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.28),inset 1px 0 1px rgba(0,0,0,.12);pointer-events:none}
 
 /* Boutique, aperçu : indice « rester appuyé pour la loupe » (iPad / mobile) */
-#pv .vh{position:absolute;top:calc(6px + env(safe-area-inset-top));left:50%;width:150px;height:75px;margin-left:-75px;pointer-events:none;opacity:0;transition:opacity .5s ease;z-index:3;color:#fff;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5))}
+#pv .vh{position:absolute;top:6px;left:50%;width:150px;height:75px;margin-left:-75px;pointer-events:none;opacity:0;transition:opacity .5s ease;z-index:3;color:#fff;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5))}
 #pv .vh.on{opacity:1}#pv .vh:not(.on){transition-duration:1.2s}
 #pv .vh svg{width:100%;height:100%;overflow:visible}
 #pv .vh .hp{animation:vhp 2.6s cubic-bezier(.45,0,.25,1) 2 both}

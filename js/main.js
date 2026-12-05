@@ -209,7 +209,9 @@ function preview(photo,o,opts,add){
   /* Indice tactile (iPad / mobile) : rester appuyé sur la photo fait apparaître la loupe. Même trait que l'indice « glisser » de la galerie. */
   if(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&innerHeight>=500){var vh=document.createElement("div");vh.className="vh";vh.setAttribute("aria-hidden","true");
     vh.innerHTML='<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle class="hw" cx="59.5" cy="15" r="9"/><circle class="hr" cx="59.5" cy="15" r="10.5" pathLength="1" transform="rotate(-90 59.5 15)"/><g class="hp"><path d="M55 36V18.5a4.5 4.5 0 019 0V34a3 3 0 016 0v1a3 3 0 016 0v11.5c0 5-3 8.5-8 8.5h-4c-4 0-7-1.5-9-5l-8.6-14.8a3 3 0 014.6-3.7L55 36"/></g><g class="hl"><circle cx="91" cy="14" r="6.5"/><path d="M95.8 18.8l5.2 5.2M88 14h6M91 11v6"/></g></svg>';
-    p.appendChild(vh);requestAnimationFrame(function(){vh.classList.add("on")});var vt=setTimeout(function(){vh.classList.remove("on")},5200);
+    p.appendChild(vh);
+    /* juste au-dessus de la photo, comme dans la galerie */
+    var vp=function(){var r=vf.getBoundingClientRect();if(r.height)vh.style.top=Math.max(4,Math.round(r.top-12-vh.offsetHeight))+"px"};vp();im.addEventListener("load",vp);addEventListener("resize",vp);requestAnimationFrame(function(){vp();vh.classList.add("on")});var vt=setTimeout(function(){vh.classList.remove("on")},5200);
     var hh=function(){clearTimeout(vt);vh.classList.remove("on")};p.addEventListener("touchstart",hh,{passive:true,once:true})}
 }
 function card(photo,opts,kind,desc){
