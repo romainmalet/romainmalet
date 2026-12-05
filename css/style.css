@@ -1119,3 +1119,9 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #cx .mp,#cx .fm,#cx .sn{margin-top:clamp(56px,8vw,96px)!important}
 #contact img{filter:saturate(.82)}
 body.ap #cx{padding-top:clamp(80px,10vw,144px)!important;padding-bottom:clamp(128px,18vw,260px)!important}
+
+/* Mise en situation A2 : photo placée dans le cadre du salon */
+#pv .rm.a2{position:relative;aspect-ratio:4/3;background:#efebe6}
+#pv .rm.a2 .ins{position:absolute;overflow:hidden;background:#ddd}
+#pv .rm.a2 .ins img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;max-height:none}
+#pv .rm.a2 .ins::after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.28),inset 1px 0 1px rgba(0,0,0,.12);pointer-events:none}
