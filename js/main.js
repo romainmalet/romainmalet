@@ -193,10 +193,9 @@ function preview(photo,o,opts,add){
   function show(){if(sc){vs.replaceChildren(sitEl());vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
   vr.onclick=function(){sc=!sc;show()};
   var noSit=false;ri.onerror=function(){noSit=true;setFmt()};
-  /* auto : en choisissant le A2, on passe directement à la mise en situation */
-  function setFmt(auto){var x=buyOpts[+sel.value],A=x.id==="a2";mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&(A||!noSit);vr.style.display=t?"":"none";if(auto===true&&A)sc=true;if(!t)sc=false;show()}
-  sel.onchange=function(){setFmt(true)};
-  setFmt(true);addEventListener("resize",fit);
+  function setFmt(){var x=buyOpts[+sel.value],A=x.id==="a2";mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&(A||!noSit);vr.style.display=t?"":"none";if(!t)sc=false;show()}
+  sel.onchange=setFmt;
+  setFmt();addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
 }
 function card(photo,opts,kind,desc){
