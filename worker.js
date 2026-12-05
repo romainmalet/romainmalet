@@ -69,7 +69,7 @@ export default {
       if (lignes.some((l) => l.prod.livraison)) {
         PAYS_LIVRAISON.forEach((c, i) => p.set("shipping_address_collection[allowed_countries][" + i + "]", c));
         p.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-        p.set("shipping_options[0][shipping_rate_data][display_name]", "Livraison incluse");
+        p.set("shipping_options[0][shipping_rate_data][display_name]", "Livraison incluse UE");
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(FRAIS_DE_PORT_EUR * 100)));
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
       }

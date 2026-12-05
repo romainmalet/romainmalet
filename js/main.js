@@ -146,7 +146,7 @@ function openCart(){
       r.querySelector(".cx").onclick=function(){CART.splice(k,1);saveCart();draw()};
       w.appendChild(r)});
     var t=document.createElement("div");t.className="ctt";t.innerHTML="<span>Total</span><b></b>";t.querySelector("b").textContent=eur(cartTotal());w.appendChild(t);
-    if(CART.some(function(i){return optById(i.produit).type==="tirage"})){var s=document.createElement("p");s.className="cs";s.textContent="Livraison incluse pour les tirages.";w.appendChild(s)}
+    if(CART.some(function(i){return optById(i.produit).type==="tirage"})){var s=document.createElement("p");s.className="cs";s.textContent="Livraison incluse UE pour les tirages.";w.appendChild(s)}
     var pb=document.createElement("button");pb.type="button";pb.className="cg";pb.textContent="Payer";
     pb.onclick=function(){embedded(CART.map(function(i){return{produit:i.produit,photo:i.photo,titre:i.titre,image:i.image,qty:i.qty}})).catch(function(){closePay();cartMail()})};
     w.appendChild(pb);
@@ -214,7 +214,7 @@ function card(photo,opts,kind,desc){
   var sel=c.querySelector("select"),pr=c.querySelector(".pr"),bt=c.querySelector(".ft .by"),ad=c.querySelector(".ft .ad");
   if(sel)opts.forEach(function(o,i){var e=document.createElement("option");e.value=i;e.textContent=o.court||o.label;sel.appendChild(e)});
   function o(){return opts[sel?+sel.value:0]}
-  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="envoyé par e-mail après ta demande";pr.appendChild(sm)}if(o().prix==null){bt.innerHTML='<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>Demander'}else bt.textContent="Acheter";ad.style.display=o().prix==null?"none":""}
+  function up(){pr.textContent=ptxt(o());var sm=null;if(o().type==="tirage"&&o().prix!=null){sm=document.createElement("small");sm.textContent="livraison incluse UE";pr.appendChild(sm)}else if(o().prix==null){sm=document.createElement("small");sm.textContent="envoyé par e-mail après ta demande";pr.appendChild(sm)}if(o().prix==null){bt.innerHTML='<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>Demander'}else bt.textContent="Acheter";ad.style.display=o().prix==null?"none":""}
   function ub(){var n=CART.reduce(function(s,i){return s+(i.photo===photo.id?i.qty:0)},0);ad.innerHTML=BAG+(n?'<i class="n">'+n+'</i>':'')}
   c._ub=ub;ub();
   if(sel)sel.onchange=up;up();
