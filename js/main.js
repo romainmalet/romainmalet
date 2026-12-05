@@ -95,7 +95,7 @@ function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").
 function eur(p){return p==null?"Sur devis":(p%1?p.toFixed(2).replace(".",","):p)+" €"}
 function ptxt(o){return o.prix==null?"Sur demande":eur(o.prix)}
 function mat(o,ar){if(!o||!o.marge)return null;var sw=ar>=1?o.h:o.w,r=o.marge/sw;return{p:r*100,k:2*r+(1-2*r)/ar}}
-function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{i:+a.dataset.i||0,id:slug(a.dataset.t),px:+a.dataset.px||0,t:a.dataset.t,src:a.querySelector("img").src,nw:+a.querySelector("img").getAttribute("width")||99999,ar:(+a.querySelector("img").getAttribute("width")||3)/(+a.querySelector("img").getAttribute("height")||2)}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i}).sort(function(a,b){return a.i-b.i})}
+function photos(){return [].map.call(document.querySelectorAll("#portfolio .ph, .grid .ph"),function(a){return{i:+a.dataset.i||0,id:slug(a.dataset.tfr||a.dataset.t),px:+a.dataset.px||0,t:a.dataset.t,src:a.querySelector("img").src,nw:+a.querySelector("img").getAttribute("width")||99999,ar:(+a.querySelector("img").getAttribute("width")||3)/(+a.querySelector("img").getAttribute("height")||2)}}).filter(function(p,i,l){return l.findIndex(function(q){return q.id===p.id})===i}).sort(function(a,b){return a.i-b.i})}
 var stripeP=null,ckout=null;
 function closePay(){var m=document.getElementById("pay");if(m)m.classList.remove("on");document.body.style.overflow="";if(ckout){try{ckout.destroy()}catch(x){}ckout=null}var e=document.getElementById("payc");if(e)e.innerHTML=""}
 function payModal(){var m=document.getElementById("pay");if(m)return m;m=document.createElement("div");m.id="pay";m.innerHTML='<div class="pb"><button type="button" class="px" aria-label="Fermer">×</button><div id="payc"></div></div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)closePay()});m.querySelector(".px").onclick=closePay;document.addEventListener("keydown",function(e){if(e.key==="Escape")closePay()});return m}
@@ -106,7 +106,7 @@ function embedded(items){
     return loadStripe().then(function(){
       var stripe=window.Stripe(c.publishableKey);
       var m=payModal();m.classList.add("on");document.body.style.overflow="hidden";document.getElementById("payc").innerHTML="";
-      return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items})}).then(function(r){return r.json()}).then(function(d){if(!d.clientSecret)throw new Error(d.error||"checkout");return d.clientSecret})}}).then(function(co){ckout=co;co.mount("#payc")});
+      return stripe.initEmbeddedCheckout({fetchClientSecret:function(){return fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items,lang:window.L||"fr"})}).then(function(r){return r.json()}).then(function(d){if(!d.clientSecret)throw new Error(d.error||"checkout");return d.clientSecret})}}).then(function(co){ckout=co;co.mount("#payc")});
     });
   });
 }
@@ -155,19 +155,20 @@ function openCart(){
   draw();
 }
 function cartMail(){
-  var what=CART.map(function(i){var o=optById(i.produit);return "- "+i.titre+" — "+o.label+" × "+i.qty+" ("+eur(o.prix*i.qty)+")"}).join("\n");
-  var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Commande — panier")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nTotal : "+eur(cartTotal())+"\n\nNom :\nAdresse de livraison :\n\nMerci !");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
+  var EN=window.L==="en",what=CART.map(function(i){var o=optById(i.produit);return "- "+i.titre+" — "+(EN?window.T(o.label):o.label)+" × "+i.qty+" ("+eur(o.prix*i.qty)+")"}).join("\n");
+  var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(EN?"Order — cart":"Commande — panier")+"&body="+encodeURIComponent(EN?"Hello Romain,\n\nI would like to order:\n\n"+what+"\n\nTotal: "+eur(cartTotal())+"\n\nName:\nDelivery address:\n\nThank you!":"Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nTotal : "+eur(cartTotal())+"\n\nNom :\nAdresse de livraison :\n\nMerci !");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()
 }
 function buyFallback(kind,photo,opt){
   var ref=(kind+"__"+opt.id+(photo?"__"+photo.id:"")).slice(0,200);
   if(opt.lien){var u=opt.lien+(opt.lien.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(ref);window.open(u,"_blank","noopener");return}
   if(opt.prix==null){
     var mb="Bonjour Romain,\n\nJe souhaite recevoir le fichier HD de la photo suivante :\n\n"+(photo?"Photo : "+photo.t+"\n":"")+"Référence : "+ref+"\n\nUsage prévu (merci de cocher) :\n[ ] Personnel et non commercial (impression pour moi, fond d'écran, partage sans but commercial)\n[ ] Professionnel / commercial\n\nMes informations :\nNom et prénom :\nTéléphone :\n\nSi usage professionnel :\nSociété :\nAdresse de la société :\nN° SIRET ou de TVA :\nUtilisation prévue (site, publicité, édition, produit à vendre…) :\nDurée et pays souhaités :\n\nJe comprends que le fichier est fourni sous licence, selon les conditions décrites sur "+location.origin+"/conditions (un contrat sera à signer pour un usage professionnel).\n\nMerci de me communiquer les modalités.\n\nCordialement,";
-    var am=document.createElement("a");am.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent("Demande de fichier HD — "+(photo?photo.t:opt.label))+"&body="+encodeURIComponent(mb);am.target="_blank";am.rel="noopener";document.body.appendChild(am);am.click();am.remove();return
+    if(window.L==="en")mb="Hello Romain,\n\nI would like to receive the HD file of the following photo:\n\n"+(photo?"Photo: "+photo.t+"\n":"")+"Reference: "+ref+"\n\nIntended use (please tick):\n[ ] Personal and non-commercial (print for myself, wallpaper, non-commercial sharing)\n[ ] Professional / commercial\n\nMy details:\nFull name:\nPhone:\n\nIf professional use:\nCompany:\nCompany address:\nCompany registration or VAT number:\nIntended use (website, advertising, publishing, product for sale…):\nDuration and countries:\n\nI understand that the file is provided under licence, according to the terms described on "+location.origin+"/conditions (a contract will need to be signed for professional use).\n\nPlease let me know the terms.\n\nKind regards,";
+    var am=document.createElement("a");am.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent((window.L==="en"?"HD file request — ":"Demande de fichier HD — ")+(photo?photo.t:opt.label))+"&body="+encodeURIComponent(mb);am.target="_blank";am.rel="noopener";document.body.appendChild(am);am.click();am.remove();return
   }
-  var what=(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nPrix : "+eur(opt.prix)+"\nRéférence : "+ref;
-  var sub=opt.prix==null?"Demande de devis — "+(photo?photo.t:opt.label):"Commande — "+(photo?photo.t:(opt.titre||opt.label));
-  var body="Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
+  var EN=window.L==="en",what=EN?(photo?"Photo: "+photo.t+"\n":"")+"Product: "+window.T(opt.titre||opt.label)+"\nPrice: "+eur(opt.prix)+"\nReference: "+ref:(photo?"Photo : "+photo.t+"\n":"")+"Produit : "+(opt.titre||opt.label)+"\nPrix : "+eur(opt.prix)+"\nRéférence : "+ref;
+  var sub=EN?(opt.prix==null?"Quote request — "+(photo?photo.t:opt.label):"Order — "+(photo?photo.t:window.T(opt.titre||opt.label))):(opt.prix==null?"Demande de devis — "+(photo?photo.t:opt.label):"Commande — "+(photo?photo.t:(opt.titre||opt.label)));
+  var body=EN?"Hello Romain,\n\nI would like to order:\n\n"+what+"\n\nName:\nDelivery address:\n\nThank you!":"Bonjour Romain,\n\nJe souhaite commander :\n\n"+what+"\n\nNom :\nAdresse de livraison :\n\nMerci !";
   var a=document.createElement("a");a.href="mailto:"+SHOP.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
 var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=\"1.2\" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9.5 11V6.5a2.5 2.5 0 015 0V11"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -298,7 +299,7 @@ upd();
 })();
 
 ;(function(){/* Barre de recherche : exemples tapés lettre par lettre dans le champ (montagne, cerf, rapace, soleil) */
-var W=["montagne","cerf","rapace","soleil"],wi=0,ci=0,del=false;
+var W=window.L==="en"?["mountain","deer","bird","sunset"]:["montagne","cerf","rapace","soleil"],wi=0,ci=0,del=false;
 function ins(){return [].slice.call(document.querySelectorAll("#si,.si"))}
 function set(t){ins().forEach(function(e){e.setAttribute("placeholder",t||" ")})}
 ins().forEach(function(e){e.setAttribute("aria-label","Rechercher")});

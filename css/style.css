@@ -1157,3 +1157,7 @@ body.gq #iq{opacity:1;pointer-events:auto}
 /* cercle fin aux couleurs qui défilent, comme le panier rempli */
 #iq::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid #FF7A00;pointer-events:none;animation:lpr 1.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#iq::after{animation:none}}
+
+/* Choix de la langue FR / EN, à côté d'Instagram */
+.lgb{background:none;border:0;padding:0 6px;height:36px;display:inline-flex;align-items:center;font:inherit;font-size:13px;font-weight:400;letter-spacing:.08em;color:var(--fg);opacity:.7;cursor:pointer;transition:opacity .2s}
+.lgb:hover{opacity:1}
