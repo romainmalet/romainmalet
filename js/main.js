@@ -320,3 +320,9 @@ var n=0;[].forEach.call(h.children,function(sp){var t=sp.textContent;sp.textCont
   Array.from(t).forEach(function(ch){var l=document.createElement("span");l.className="l";l.style.setProperty("--i",n++);l.textContent=ch;sp.appendChild(l)})})
 })();
 ;(function(){window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#n a");if(!a)return;setTimeout(function(){var n=document.getElementById("n"),bg=document.getElementById("b");if(n)n.classList.remove("open");if(bg)bg.classList.remove("open")},0)},true)})();
+;(function(){/* Loupe flottante en verre, en haut à droite, pendant le défilement de la galerie : remplace la loupe de la barre, comme le panier en bas à droite */
+var q=document.createElement("button");q.type="button";q.id="iq";q.setAttribute("aria-label","Rechercher");q.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';document.body.appendChild(q);
+var H=document.querySelector("header:not(.bt)"),P=document.getElementById("portfolio"),B=document.body,LB=document.getElementById("lb");
+function up(){var y=window.scrollY||document.documentElement.scrollTop,r=P&&P.getBoundingClientRect(),sw=H&&H.querySelector(".sw"),on=!!(H&&r&&y>=40&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!B.classList.contains("bq")&&!B.classList.contains("cp")&&!B.classList.contains("ap")&&!B.classList.contains("atb")&&!(sw&&sw.classList.contains("open"))&&!(LB&&LB.classList.contains("open")));B.classList.toggle("gq",on);if(on)q.style.top=Math.round(Math.max(H.getBoundingClientRect().bottom,0)+14)+"px"}
+q.onclick=function(e){e.stopPropagation();B.classList.remove("gq");if(window.sh)window.sh();var sb=document.getElementById("sb");if(sb)sb.click()};
+window.addEventListener("scroll",up,{passive:true});window.addEventListener("resize",up);setInterval(up,500);up()})();
