@@ -1167,9 +1167,6 @@ body.gq #iq{opacity:1;pointer-events:auto}
 body.atb #ig{transition:bottom .45s ease 0s,transform .5s cubic-bezier(.32,.72,0,1),color 1s ease,opacity .45s ease!important}
 #ig:not(.has){opacity:0;transform:scale(.5);pointer-events:none}
 
-/* À propos : petit drapeau français devant « Le Capcir » */
-.mh .flg{display:inline-block;width:1.15em;height:.77em;margin-right:.45em;vertical-align:-.06em;border-radius:2px;box-shadow:0 0 0 .5px rgba(0,0,0,.18)}
-
 /* À propos : croix occitane et « Soi d'aiqí » au-dessus du premier cadre, sur le fond de la page */
 #cx .oc{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vw,22px);margin:0 auto clamp(48px,6vw,76px);color:#6f7b8b}
 #cx .ocr{width:clamp(76px,8vw,104px);height:auto;overflow:visible}
