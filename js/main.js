@@ -9,7 +9,7 @@ lb.onclick=function(e){if(!e.target.closest(".buy"))lb.classList.remove("open")}
 (function(){var x0=0,y0=0,t0=0,dx=0,on=false,hz=false,busy=false,gh=null,gdir=0,gn=null,W=0;
 function neigh(d){var l=items(),i=l.indexOf(cur);return l.length>1?l[(i+d+l.length)%l.length]:null}
 function rmG(){if(gh){gh.remove()}gh=null;gn=null;gdir=0}
-function mkG(d){rmG();var n=neigh(d);if(!n)return;var s=sz(n),ow=li.style.width,oh=li.style.height;li.style.width=s[0]+"px";li.style.height=s[1]+"px";var r=li.getBoundingClientRect();li.style.width=ow;li.style.height=oh;
+function mkG(d){rmG();var n=neigh(d);if(!n)return;var s=sz(n),ow=li.style.width,oh=li.style.height;li.style.width=s[0]+"px";li.style.height=s[1]+"px";var ot=li.style.transform;li.style.transform="none";var r=li.getBoundingClientRect();li.style.transform=ot;li.style.width=ow;li.style.height=oh;
  var g=document.createElement("img");g.src=n.querySelector("img").src;g.alt="";g.setAttribute("aria-hidden","true");
  g.style.cssText="position:fixed;left:"+r.left+"px;top:"+r.top+"px;width:"+s[0]+"px;height:"+s[1]+"px;max-width:none;max-height:none;margin:0;pointer-events:none;z-index:31;object-fit:contain;will-change:transform;transform:translate3d("+(d>0?W:-W)+"px,0,0)";
  lb.appendChild(g);gh=g;gn=n;gdir=d}
