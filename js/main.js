@@ -177,9 +177,17 @@ function preview(photo,o,opts,add){
   p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b></div><button type="button" class="vr">Voir en situation</button><div class="vc"><select class="vsel" aria-label="Format"></select><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
   var vs=p.querySelector(".vs"),vr=p.querySelector(".vr"),sc=false,rm=document.createElement("div");rm.className="rm";var ri=document.createElement("img");ri.alt=photo.t+" — mise en situation";ri.src=photo.src.replace("/assets/img/","/assets/img/situ/")+"?v=2";rm.appendChild(ri);
-  /* Mise en situation A2 : salon avec cadre paysage ou portrait selon la photo */
-  var a2=document.createElement("div");a2.className="rm a2";var ab=document.createElement("img");ab.alt="";ab.setAttribute("aria-hidden","true");ab.src="assets/img/mockup/salon-cadre-"+(photo.ar>=1?"paysage":"portrait")+".jpg";var ai=document.createElement("div");ai.className="ins";ai.style.cssText=photo.ar>=1?"left:37.52%;top:25.325%;width:24.961%;height:24.181%":"left:42.083%;top:20.853%;width:15.679%;height:32.917%";var ap=document.createElement("img");ap.src=photo.src;ap.alt=photo.t+" — tirage A2 encadré, mise en situation";ai.appendChild(ap);a2.appendChild(ab);a2.appendChild(ai);
-  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));var vb=p.querySelector(".vb");if(sc){var se=sitEl(),ra=se===a2?4/3:photo.ar>=1?1.5:2/3,rw=Math.round(Math.max(200,Math.min(aw,ah*ra)));se.style.width=rw+"px";vb.style.width=rw+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";vb.style.width=w+"px";vf.style.padding=mt?(w*mt.p/100).toFixed(1)+"px":""}
+  /* Mises en situation : A2 au mur du salon, A3 posé sur le meuble (cadre incliné). Cadre paysage ou portrait selon la photo. */
+  var LND=photo.ar>=1,SIT={},MKS={
+    a2:{f:"salon-cadre-",q:LND?[[37.52,25.325],[62.481,25.325],[62.481,49.506],[37.52,49.506]]:[[42.083,20.853],[57.762,20.853],[57.762,53.77],[42.083,53.77]]},
+    a3:{f:"meuble-cadre-",q:LND?[[42.98,37.197],[62.945,37.618],[60.874,59.355],[40.788,57.145]]:[[47.313,32.356],[58.456,32.392],[55.811,58.861],[44.606,57.598]]}};
+  Object.keys(MKS).forEach(function(id){var m=MKS[id],el=document.createElement("div");el.className="rm mk";var bg=document.createElement("img");bg.alt="";bg.setAttribute("aria-hidden","true");bg.src="assets/img/mockup/"+m.f+(LND?"paysage":"portrait")+".jpg";var ins=document.createElement("div");ins.className="ins";var pi=document.createElement("img");pi.src=photo.src;pi.alt=photo.t+" — tirage "+id.toUpperCase()+" encadré, mise en situation";ins.appendChild(pi);el.appendChild(bg);el.appendChild(ins);el._q=m.q;el._i=ins;SIT[id]=el});
+  /* place la photo dans l'ouverture du cadre (perspective) pour une largeur W */
+  function place(el,W){var H=W*.75,q=el._q.map(function(c){return[c[0]*W/100,c[1]*H/100]}),D=function(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])},iw=(D(q[0],q[1])+D(q[3],q[2]))/2,ih=(D(q[0],q[3])+D(q[1],q[2]))/2,
+    x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1],dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,dn=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/dn,h=(dx1*dy3-dx3*dy1)/dn,
+    a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3,ins=el._i;
+    ins.style.width=iw+"px";ins.style.height=ih+"px";ins.style.transform="matrix3d("+[a/iw,d/iw,0,g/iw,b/ih,e/ih,0,h/ih,0,0,1,0,x0,y0,0,1].join(",")+")"}
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));var vb=p.querySelector(".vb");if(sc){var se=sitEl(),ra=se!==rm?4/3:photo.ar>=1?1.5:2/3,rw=Math.round(Math.max(200,Math.min(aw,ah*ra)));se.style.width=rw+"px";if(se._q)place(se,rw);vb.style.width=rw+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";vb.style.width=w+"px";vf.style.padding=mt?(w*mt.p/100).toFixed(1)+"px":""}
   if(mt){vf.classList.add("mat")}
   var va=p.querySelector(".va"),sel=p.querySelector(".vsel"),buyOpts=opts.filter(function(x){return x.prix!=null});
   buyOpts.forEach(function(x,i){var e=document.createElement("option");e.value=i;e.textContent=((x.court||x.label).replace(/ × /g,"×")+" · "+eur(x.prix)).replace(/ /g,"\u00a0");sel.appendChild(e)});
@@ -189,11 +197,11 @@ function preview(photo,o,opts,add){
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   /* Panier : ajoute le format choisi dans la liste, puis retour à la galerie de la boutique */
   va.onclick=function(){add(buyOpts[+sel.value]);va.innerHTML=OK;setTimeout(close,700)};
-  function sitEl(){return buyOpts[+sel.value].id==="a2"?a2:rm}
+  function sitEl(){return SIT[buyOpts[+sel.value].id]||rm}
   function show(){if(sc){vs.replaceChildren(sitEl());vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
   vr.onclick=function(){sc=!sc;show()};
   var noSit=false;ri.onerror=function(){noSit=true;setFmt()};
-  function setFmt(){var x=buyOpts[+sel.value],A=x.id==="a2";mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&(A||!noSit);vr.style.display=t?"":"none";if(!t)sc=false;show()}
+  function setFmt(){var x=buyOpts[+sel.value],A=!!SIT[x.id];mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&(A||!noSit);vr.style.display=t?"":"none";if(!t)sc=false;show()}
   sel.onchange=setFmt;
   setFmt();addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
