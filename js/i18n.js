@@ -1,20 +1,25 @@
-/* Langue du site : français par défaut, anglais pour les visiteurs dont le navigateur n'est pas en français.
-   Choix manuel avec le bouton FR / EN du menu (retenu pour les visites suivantes), ou ?lang=en / ?lang=fr dans l'adresse.
+/* Langue du site : français si le navigateur est en français, espagnol s'il est en espagnol, anglais sinon.
+   Choix manuel avec le petit menu FR / EN / ES (retenu pour les visites suivantes), ou ?lang=fr / en / es dans l'adresse.
    Les textes sont traduits ici, une fois pour toutes : le français du site reste la source. */
 (function(){
 var L="fr";
-try{var q=/[?&]lang=(fr|en)\b/.exec(location.search);if(q){L=q[1];localStorage.setItem("rm_lang",L)}else{var s=localStorage.getItem("rm_lang");if(s==="fr"||s==="en")L=s;else{var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";L=/^fr\b/i.test(nl)?"fr":"en"}}}catch(e){}
+try{var q=/[?&]lang=(fr|en|es)\b/.exec(location.search);if(q){L=q[1];localStorage.setItem("rm_lang",L)}else{var s=localStorage.getItem("rm_lang");if(s==="fr"||s==="en"||s==="es")L=s;else{var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";L=/^fr\b/i.test(nl)?"fr":/^es\b/i.test(nl)?"es":"en"}}}catch(e){}
 window.L=L;document.documentElement.lang=L;
 window.setLang=function(l){try{localStorage.setItem("rm_lang",l)}catch(e){}try{var u=new URL(location.href);u.searchParams.delete("lang");if(u.href===location.href)location.reload();else location.replace(u.href)}catch(e){location.reload()}};
 
-/* Bouton FR / EN, à côté de l'icône Instagram */
-function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgb"))return;var bt=document.createElement("button");bt.type="button";bt.className="lgb";bt.textContent=L==="fr"?"EN":"FR";bt.setAttribute("aria-label",L==="fr"?"English version":"Version française");bt.setAttribute("lang",L==="fr"?"en":"fr");r.insertBefore(bt,r.firstChild)}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lgb");if(t){e.preventDefault();window.setLang(L==="fr"?"en":"fr")}});
+/* Choix de la langue : petit menu FR / EN / ES à côté de l'icône Instagram */
+var NAMES={fr:"Français",en:"English",es:"Español"};
+function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgw"))return;var w=document.createElement("div");w.className="lgw";
+  w.innerHTML='<button type="button" class="lgb" aria-haspopup="true" aria-expanded="false">'+L.toUpperCase()+'</button><div class="lgm" role="menu">'+["fr","en","es"].map(function(k){return '<button type="button" role="menuitem" data-l="'+k+'" lang="'+k+'"'+(k===L?' aria-current="true"':'')+'>'+NAMES[k]+'</button>'}).join("")+'</div>';
+  w.querySelector(".lgb").setAttribute("aria-label",{fr:"Langue",en:"Language",es:"Idioma"}[L]);r.insertBefore(w,r.firstChild)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lgb,.lgm [data-l]");[].forEach.call(document.querySelectorAll(".lgw.open"),function(o){if(!t||!o.contains(t)){o.classList.remove("open");o.querySelector(".lgb").setAttribute("aria-expanded","false")}});if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.l){if(t.dataset.l!==L)window.setLang(t.dataset.l);else t.closest(".lgw").classList.remove("open");return}var w=t.closest(".lgw"),o=!w.classList.contains("open");w.classList.toggle("open",o);t.setAttribute("aria-expanded",String(o))},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")[].forEach.call(document.querySelectorAll(".lgw.open"),function(o){o.classList.remove("open")})});
 addSwitch();
 window.T=function(s){return s};
-if(L!=="en")return;
+if(L==="fr")return;
 
-var D={
+var DEN={
 /* Titre, menus, accueil */
 "Romain Malet — Photographe de nature et animalier | Pyrénées, Capcir":"Romain Malet — Nature and wildlife photographer | Pyrenees, Capcir",
 "Portfolio":"Portfolio","Boutique":"Shop","À propos":"About","Contact":"Contact","Menu":"Menu","Panier":"Cart","Rechercher":"Search","Fermer le filtre":"Clear filter","Accueil":"Home",
@@ -118,10 +123,114 @@ var D={
 "Voir la photo":"View the photo","Voir en situation":"View in a room",
 "Photo générée par IA · dimensions d’impression approximatives":"AI-generated image · approximate print dimensions",
 "livraison incluse UE":"EU delivery included","envoyé par e-mail après ta demande":"sent by email after your request",
+"« Je suis d'ici », en occitan":"“I'm from here”, in Occitan",
 "Merci pour ta commande !":"Thank you for your order!","Tu vas recevoir un e-mail de confirmation de Stripe.":"You will receive a confirmation email from Stripe."
 };
+var DES={
+"Romain Malet — Photographe de nature et animalier | Pyrénées, Capcir":"Romain Malet — Fotógrafo de naturaleza y fauna | Pirineos, Capcir",
+"Portfolio":"Portafolio","Boutique":"Tienda","À propos":"Sobre mí","Contact":"Contacto","Menu":"Menú","Panier":"Carrito","Rechercher":"Buscar","Fermer le filtre":"Quitar el filtro","Accueil":"Inicio",
+"Animalier":"Fauna","Montagne":"Montaña","Marin":"Mar","Astrophotographie":"Astrofotografía","Urbain":"Urbano",
+"Nature Photographie":"Fotografía de Naturaleza","Coucher de soleil sur les montagnes":"Puesta de sol sobre las montañas",
+"Fermer":"Cerrar","Précédente":"Anterior","Suivante":"Siguiente","Tous droits réservés":"Todos los derechos reservados","Faire défiler vers le bas":"Desplazarse hacia abajo",
+"Pic du Madrès, coucher de soleil rose":"Pic du Madrès, puesta de sol rosa",
+"Cerf dans la forêt, vallée de la Lladure":"Ciervo en el bosque, valle de la Lladure",
+"Lac des Bouillouses, brouillard hivernal":"Lac des Bouillouses, niebla invernal",
+"Chevrette dans les herbes hautes":"Corza entre la hierba alta",
+"Voie lactée, Les Angles":"Vía Láctea, Les Angles",
+"Cambre d'Aze, lever de soleil rouge":"Cambre d'Aze, amanecer rojo",
+"Chevreuil mâle en lisière de forêt":"Corzo macho en el linde del bosque",
+"Flamant rose en vol, coucher de soleil":"Flamenco en vuelo al atardecer",
+"Forêt enneigée du Capcir, Cambre d'Aze dans la brume":"Bosque nevado del Capcir, Cambre d'Aze entre la bruma",
+"Barcelone, lever de soleil sur la Torre Glòries":"Barcelona, amanecer sobre la Torre Glòries",
+"Jeune cerf élaphe, portrait en forêt":"Joven ciervo común, retrato en el bosque",
+"Chapelle romane de La Llagonne":"Capilla románica de La Llagonne",
+"Voie lactée, horizon orange":"Vía Láctea, horizonte naranja",
+"Port de plaisance, mâts de voiliers au coucher du soleil":"Puerto deportivo, mástiles de veleros al atardecer",
+"Refuge des Bouillouses dans la brume":"Refugio de Les Bouillouses entre la bruma",
+"Lac de Matemale, coucher de soleil":"Lac de Matemale, puesta de sol",
+"Les Angles, lever de soleil sur la crête":"Les Angles, amanecer sobre la cresta",
+"Goéland leucophée en vol":"Gaviota patiamarilla en vuelo",
+"Cerdagne, aube rose sur les Pyrénées":"Cerdaña, alba rosa sobre los Pirineos",
+"Chemin du Soula, tempête de neige":"Chemin du Soula, tormenta de nieve",
+"Bages et le massif du Canigou enneigé":"Bages y el macizo del Canigó nevado",
+"Envol de flamants roses":"Flamencos alzando el vuelo",
+"Deux flamants roses en lumière dorée":"Dos flamencos en luz dorada",
+"Barcelone, skyline au lever du soleil":"Barcelona, skyline al amanecer",
+"Lac des Bouillouses, pose longue et nuages":"Lac des Bouillouses, larga exposición y nubes",
+"Bec-croisé des sapins sur une cime de pin":"Piquituerto común en la copa de un pino",
+"Lynx, portrait en ambiance sombre":"Lince, retrato en ambiente oscuro",
+"Groupe de cervidés en marche, lumière hivernale":"Grupo de ciervos en marcha, luz invernal",
+"Ibiza, Portinatx, ciel rose et phare":"Ibiza, Portinatx, cielo rosa y faro",
+"Ibiza, Portinatx, coucher de soleil sur les falaises":"Ibiza, Portinatx, puesta de sol sobre los acantilados",
+"Cambre d'Aze, coucher de soleil et cumulus":"Cambre d'Aze, puesta de sol y cúmulos",
+"Pissenlit, graines en gros plan":"Diente de león, semillas en primer plano",
+"Lune de jour dans le ciel bleu":"Luna diurna en el cielo azul",
+"Bec-croisé des sapins sur une branche enneigée":"Piquituerto común en una rama nevada",
+"Corbeau en vol, pins en noir et blanc":"Cuervo en vuelo, pinos en blanco y negro",
+"Croissant de lune, ciel nocturne":"Luna creciente, cielo nocturno",
+"Barcelone, vue aérienne de la Sagrada Família":"Barcelona, vista aérea de la Sagrada Família",
+"Lac de Balcère, brume matinale":"Lac de Balcère, bruma matinal",
+"Forêt de Matemale dans la brume, noir et blanc":"Bosque de Matemale entre la bruma, blanco y negro",
+"Barcelone, lever de soleil sur la Méditerranée":"Barcelona, amanecer sobre el Mediterráneo",
+"Gruissan, lever de soleil effet aquarelle":"Gruissan, amanecer efecto acuarela",
+"Gruissan, barque de pêche au lever du soleil":"Gruissan, barca de pesca al amanecer",
+"Lune gibbeuse, Les Angles":"Luna gibosa, Les Angles",
+"Barcelone, cheminées de Sant Adrià au lever du soleil":"Barcelona, chimeneas de Sant Adrià al amanecer",
+"Vautour fauve en vol":"Buitre leonado en vuelo",
+"Grande aigrette en vol":"Garceta grande en vuelo",
+"Jeune cervidé, regard de face en forêt":"Joven cérvido mirando de frente en el bosque",
+"Lac des Bouillouses et sommets enneigés":"Lac des Bouillouses y cumbres nevadas",
+"Deux chevreuils dans la brume matinale":"Dos corzos en la bruma matinal",
+"Jeune cerf élaphe de profil":"Joven ciervo común de perfil",
+"Circaète Jean-le-Blanc en vol":"Culebrera europea en vuelo",
+"Mésange noire en vol":"Carbonero garrapinos en vuelo",
+"Venturon montagnard en contre-jour":"Verderón serrano a contraluz",
+"Passereau sur une branche, lumière rose":"Pájaro en una rama, luz rosa",
+"Chevreuil mâle et ses bois dans la prairie":"Corzo macho con su cornamenta en el prado",
+"Chevreuil mâle, regard de face":"Corzo macho mirando de frente",
+"Chevreuil dans la forêt du Capcir":"Corzo en el bosque del Capcir",
+"Lune, premier quartier":"Luna, cuarto creciente",
+"Portrait du photographe Romain Malet en capuche camouflage":"Retrato del fotógrafo Romain Malet con capucha de camuflaje",
+"“La vie n'a de sens que si elle est partagée,":"“La vida solo tiene sentido si se comparte,",
+"Alors vivons l'instant et partageons‑le”":"Así que vivamos el instante y compartámoslo”",
+"Mon approche":"Mi enfoque",
+"« On m'affirme souvent, que la qualité principale d'un photographe animalier doit être la patience. Cette qualité nécessaire ne faisant pas partie de mon arbres de compétences, J'y réponds que la passion y est plus importante.":"« A menudo me dicen que la principal cualidad de un fotógrafo de fauna debe ser la paciencia. Como esa cualidad necesaria no forma parte de mi árbol de habilidades, respondo que la pasión importa más.",
+"Il faut prendre conscience qu'en se promenant dans la nature, on a parfois l'impression de se sentir seul au monde. Mais si on prend le temps de s'arrêter, de s'immobiliser quelques minutes, alors le moment devient propice aux rencontres. Les animaux de toutes espèces, effrayés par les humains, sortent de leurs terriers, de leurs nids ou de leurs cachettes.":"Hay que darse cuenta de que, al pasear por la naturaleza, a veces uno tiene la impresión de estar solo en el mundo. Pero si nos tomamos el tiempo de detenernos, de quedarnos inmóviles unos minutos, el momento se vuelve propicio para los encuentros. Los animales de todas las especies, asustados por los humanos, salen de sus madrigueras, de sus nidos o de sus escondites.",
+"La photographie de nature a une influence apaisante, on peut appeler cette pratique ; la photothérapie. Apprendre à vivre l'instant présent, apprendre à respirer, prendre le temps de la contemplation.":"La fotografía de naturaleza tiene un efecto apaciguador; se podría llamar a esta práctica fototerapia. Aprender a vivir el momento presente, aprender a respirar, tomarse el tiempo de contemplar.",
+"À l’ère des réseaux sociaux et à la surenchère de l'exceptionnel, certains photographes ont perdu de vue l’essentiel de la Photographie. Le plus important n’étant pas la photo en soi, mais plutôt l'expérience intimement vécue.":"En la era de las redes sociales y de la carrera por lo excepcional, algunos fotógrafos han perdido de vista lo esencial de la Fotografía. Lo más importante no es la foto en sí, sino la experiencia vivida en lo más íntimo.",
+"Quant à la révolution de l'intelligence artificielle qui fait tant débat, elle est peut-être capable de transformer ou de créer une photo, mais elle ne pourra jamais remplacer l'émerveillement ressenti face à un lever de soleil »":"En cuanto a la revolución de la inteligencia artificial, que tanto debate suscita, quizá sea capaz de transformar o crear una foto, pero nunca podrá sustituir el asombro que se siente ante un amanecer »",
+"Le Capcir":"El Capcir","Ouvrir le Capcir sur OpenStreetMap":"Abrir el Capcir en OpenStreetMap",
+"Carte du Capcir : Les Angles, Formiguères, Matemale, lac de Matemale":"Mapa del Capcir: Les Angles, Formiguères, Matemale, lago de Matemale",
+"Les photographes qui m’inspirent":"Los fotógrafos que me inspiran",
+"« Je suis d'ici », en occitan":"«Soy de aquí», en occitano",
+"Me contacter":"Escríbeme",
+"Un projet, une question, un tirage ? Écris-moi, je réponds dès que possible.":"¿Un proyecto, una pregunta, una copia? Escríbeme y te responderé lo antes posible.",
+"Nom":"Nombre","E-mail":"Correo electrónico","Sujet":"Asunto","Message":"Mensaje","Ne pas remplir":"No rellenar","Vérification :":"Verificación:","Envoyer":"Enviar",
+"Merci, message envoyé.":"Gracias, mensaje enviado.",
+"La vérification est incorrecte, réessaie.":"La verificación no es correcta, inténtalo de nuevo.",
+"Merci de compléter correctement les champs en rouge.":"Rellena correctamente los campos en rojo, por favor.",
+"Un instant… relis ton message puis renvoie-le.":"Un momento… vuelve a leer tu mensaje y envíalo de nuevo.",
+"Trop de liens dans le message : merci d'en mettre 2 au maximum.":"Demasiados enlaces en el mensaje: pon 2 como máximo, por favor.",
+"Merci de patienter une minute avant un nouvel envoi.":"Espera un minuto antes de volver a enviar, por favor.",
+"Envoi en cours…":"Enviando…",
+"Merci, ton message est bien envoyé. Je te réponds dès que possible.":"Gracias, tu mensaje se ha enviado. Te responderé lo antes posible.",
+"Tirages d'art et fichiers numériques. Choisis tes photos et un format pour chacune, ajoute-les au panier, puis règle le tout en une fois : le paiement se fait en toute sécurité avec Stripe.":"Copias artísticas y archivos digitales. Elige tus fotos y un formato para cada una, añádelas al carrito y paga todo de una vez: el pago se realiza de forma segura con Stripe.",
+"Paiement sécurisé par Stripe · Carte bancaire, Apple Pay, Google Pay":"Pago seguro con Stripe · Tarjeta bancaria, Apple Pay, Google Pay",
+"Une question sur une commande ?":"¿Una pregunta sobre un pedido?","Écris-moi":"Escríbeme",
+"Tirage A4 (21 × 29,7 cm)":"Copia A4 (21 × 29,7 cm)","Tirage A3 (29,7 × 42 cm)":"Copia A3 (29,7 × 42 cm)","Tirage A2 (42 × 59,4 cm)":"Copia A2 (42 × 59,4 cm)",
+"Téléchargement HD (haute définition)":"Descarga HD (alta definición)","↓ Fichier HD":"↓ Archivo HD",
+"Sur devis":"Bajo presupuesto","Sur demande":"Bajo petición","Format":"Formato",
+"Ton panier est vide.":"Tu carrito está vacío.","Voir la boutique":"Ver la tienda","Moins":"Menos","Plus":"Más","Retirer":"Quitar","Total":"Total",
+"Livraison incluse UE pour les tirages.":"Envío incluido en la UE para las copias.","Payer":"Pagar","Continuer mes achats":"Seguir comprando",
+"Ajouter au panier":"Añadir al carrito","Acheter":"Comprar","Demander":"Solicitar",
+"Voir la photo":"Ver la foto","Voir en situation":"Ver en un interior",
+"Photo générée par IA · dimensions d’impression approximatives":"Imagen generada por IA · dimensiones de impresión aproximadas",
+"livraison incluse UE":"envío incluido UE","envoyé par e-mail après ta demande":"enviado por correo tras tu solicitud",
+"Merci pour ta commande !":"¡Gracias por tu pedido!","Tu vas recevoir un e-mail de confirmation de Stripe.":"Recibirás un correo de confirmación de Stripe."
+};
+var D=L==="es"?DES:DEN;
 /* Formes composées : remplacement par motif */
-var R=[
+var REN=[
 [/^(.+) — photographie de nature, Romain Malet$/,function(m,a){return tr(a)+" — nature photography, Romain Malet"}],
 [/^(.+) — tirage (A\d) encadré, mise en situation$/,function(m,a,b){return tr(a)+" — framed "+b+" print, shown in a room"}],
 [/^(.+) — mise en situation$/,function(m,a){return tr(a)+" — shown in a room"}],
@@ -131,9 +240,21 @@ var R=[
 [/^(.+) — (\d+) photos?$/,function(m,a,n){return tr(a)+" — "+n+" photo"+(n>1?"s":"")}],
 [/^L'envoi a échoué \((.*)\)\. Tu peux réessayer dans un instant ou m'écrire directement à ?(.*)$/,function(m,a,b){return "Sending failed ("+(a==="réponse inattendue"?"unexpected response":a==="erreur réseau"?"network error":a)+"). You can try again in a moment or write to me directly at "+b}]
 ];
+var RES=[
+[/^(.+) — photographie de nature, Romain Malet$/,function(m,a){return tr(a)+" — fotografía de naturaleza, Romain Malet"}],
+[/^(.+) — tirage (A\d) encadré, mise en situation$/,function(m,a,b){return tr(a)+" — copia "+b+" enmarcada, ambientada en un interior"}],
+[/^(.+) — mise en situation$/,function(m,a){return tr(a)+" — ambientada en un interior"}],
+[/^Portrait de (.+)$/,function(m,a){return "Retrato de "+a}],
+[/^(.+) : site officiel$/,function(m,a){return a+": sitio oficial"}],
+[/^Panier \((\d+)\)$/,function(m,a){return "Carrito ("+a+")"}],
+[/^(.+) — (\d+) photos?$/,function(m,a,n){return tr(a)+" — "+n+" foto"+(n>1?"s":"")}],
+[/^L'envoi a échoué \((.*)\)\. Tu peux réessayer dans un instant ou m'écrire directement à ?(.*)$/,function(m,a,b){return "El envío ha fallado ("+(a==="réponse inattendue"?"respuesta inesperada":a==="erreur réseau"?"error de red":a)+"). Puedes volver a intentarlo en un momento o escribirme directamente a "+b}]
+];
+var R=L==="es"?RES:REN;
 function tr(k){if(D[k]!=null)return D[k];for(var i=0;i<R.length;i++){if(R[i][0].test(k))return k.replace(R[i][0],R[i][1])}
-  if(/\d,\d/.test(k)&&/cm|€/.test(k)){var o=k.replace(/(\d),(\d)/g,"$1.$2").replace(/Tirage (A\d)/g,"$1 print").replace("↓ Fichier HD","↓ HD file").replace("Sur demande","On request").replace("Sur devis","On quote");return o}
-  if(/Fichier HD|Sur demande|Sur devis/.test(k))return k.replace("↓ Fichier HD","↓ HD file").replace("Sur demande","On request").replace("Sur devis","On quote");
+  var o=k;if(L==="en"&&/\d,\d/.test(k)&&/cm|€/.test(k))o=o.replace(/(\d),(\d)/g,"$1.$2");
+  o=o.replace(/Tirage (A\d)/g,L==="es"?"Copia $1":"$1 print").replace("↓ Fichier HD",D["↓ Fichier HD"]).replace("Sur demande",D["Sur demande"]).replace("Sur devis",D["Sur devis"]);
+  if(o!==k)return o;
   return null}
 function key(s){return s.replace(/ /g," ").replace(/\s+/g," ").trim()}
 window.T=function(s){var r=tr(key(s));return r==null?s:r};
@@ -145,8 +266,8 @@ function walk(root){if(root.nodeType===3){var p=root.parentNode;if(p&&p.nodeName
 
 /* Page : titre, description, photos (le titre français reste la référence interne) */
 document.title=D[document.title]||document.title;
-var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content","Romain Malet, nature and wildlife photographer in the Pyrénées-Orientales (Capcir, Cerdagne): red deer, roe deer, birds of prey, landscapes and astrophotography. Fine art prints in the shop.");
-var KW={animalier:"wildlife animal animals bird birds deer",montagne:"mountain mountains peak landscape",marin:"sea ocean coast beach marine",astrophotographie:"astrophotography night sky stars moon milky way",urbain:"urban city town"};
+var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",L==="es"?"Romain Malet, fotógrafo de naturaleza y fauna en los Pirineos Orientales (Capcir, Cerdaña): ciervos, corzos, rapaces, paisajes y astrofotografía. Copias artísticas en la tienda.":"Romain Malet, nature and wildlife photographer in the Pyrénées-Orientales (Capcir, Cerdagne): red deer, roe deer, birds of prey, landscapes and astrophotography. Fine art prints in the shop.");
+var KW=L==="es"?{animalier:"fauna animal animales ave aves ciervo corzo",montagne:"montaña montañas cumbre paisaje",marin:"mar océano costa playa",astrophotographie:"astrofotografía noche cielo estrellas luna vía láctea",urbain:"urbano ciudad"}:{animalier:"wildlife animal animals bird birds deer",montagne:"mountain mountains peak landscape",marin:"sea ocean coast beach marine",astrophotographie:"astrophotography night sky stars moon milky way",urbain:"urban city town"};
 [].forEach.call(document.querySelectorAll("[data-t]"),function(a){var t=a.getAttribute("data-t");a.setAttribute("data-tfr",t);if(D[t])a.setAttribute("data-t",D[t]);a.setAttribute("data-kw",(a.getAttribute("data-kw")||"")+" "+(KW[a.getAttribute("data-c")]||""))});
 walk(document.body);
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="childList")[].forEach.call(m.addedNodes,walk);else if(m.type==="characterData")tText(m.target);else if(m.type==="attributes")tAttr(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
