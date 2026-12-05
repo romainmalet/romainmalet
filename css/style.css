@@ -1077,5 +1077,5 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 /* Mobile : menu en légère transparence, comme la barre du haut */
 @media (max-width:800px){nav{background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:.5px solid rgba(255,255,255,.55);box-shadow:0 12px 40px rgba(0,0,0,.18)}}
 
-#hero h1{line-height:1.55!important}
-@media (max-width:600px){#hero h1{line-height:1.6!important}}
+#hero h1{line-height:2.1!important;position:relative;top:-9vh}
+@media (max-width:600px){#hero h1{line-height:1.9!important;top:0}}
