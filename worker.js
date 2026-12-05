@@ -6,9 +6,9 @@
 
 /* Catalogue : les prix sont décidés ICI, jamais par le navigateur du visiteur. */
 const PRODUITS = {
-  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  en: "A4 print (21 × 29.7 cm)", prix: 69, livraison: true, marge: "marge blanche de 15 mm", margeEn: "15 mm white border" },
-  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  en: "A3 print (29.7 × 42 cm)", prix: 90, livraison: true, marge: "marge blanche de 30 mm", margeEn: "30 mm white border" },
-  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  en: "A2 print (42 × 59.4 cm)", prix: 139, livraison: true, marge: "marge blanche de 30 mm", margeEn: "30 mm white border" }
+  a4:    { nom: "Tirage A4 (21 × 29,7 cm)",  en: "A4 print (21 × 29.7 cm)", es: "Copia A4 (21 × 29,7 cm)", prix: 69, livraison: true, marge: "marge blanche de 15 mm", margeEn: "15 mm white border", margeEs: "margen blanco de 15 mm" },
+  a3:    { nom: "Tirage A3 (29,7 × 42 cm)",  en: "A3 print (29.7 × 42 cm)", es: "Copia A3 (29,7 × 42 cm)", prix: 90, livraison: true, marge: "marge blanche de 30 mm", margeEn: "30 mm white border", margeEs: "margen blanco de 30 mm" },
+  a2:    { nom: "Tirage A2 (42 × 59,4 cm)",  en: "A2 print (42 × 59.4 cm)", es: "Copia A2 (42 × 59,4 cm)", prix: 139, livraison: true, marge: "marge blanche de 30 mm", margeEn: "30 mm white border", margeEs: "margen blanco de 30 mm" }
 };
 /* Frais de port en euros, ajoutés aux tirages (0 = livraison offerte). À régler. */
 const FRAIS_DE_PORT_EUR = 0;
@@ -47,21 +47,21 @@ export default {
         lignes.push({ id: it.produit, prod, qty, photo, titre, image });
       }
 
-      const EN = d.lang === "en";
+      const LG = d.lang === "en" || d.lang === "es" ? d.lang : "fr", EN = LG === "en", ES = LG === "es";
       const p = new URLSearchParams();
       p.set("mode", "payment");
-      p.set("locale", EN ? "en" : "fr");
+      p.set("locale", LG);
       p.set("ui_mode", "embedded");
       p.set("return_url", url.origin + "/?paiement=ok&session_id={CHECKOUT_SESSION_ID}");
       p.set("client_reference_id", (lignes.length === 1 ? lignes[0].id + "__" + lignes[0].photo : "panier").slice(0, 200));
       lignes.forEach((l, i) => {
-        const nom = (l.titre ? l.titre + " — " : "") + (EN ? l.prod.en : l.prod.nom);
+        const nom = (l.titre ? l.titre + " — " : "") + (EN ? l.prod.en : ES ? l.prod.es : l.prod.nom);
         const k = "line_items[" + i + "]";
         p.set(k + "[quantity]", String(l.qty));
         p.set(k + "[price_data][currency]", "eur");
         p.set(k + "[price_data][unit_amount]", String(l.prod.prix * 100));
         p.set(k + "[price_data][product_data][name]", nom);
-        p.set(k + "[price_data][product_data][description]", (EN ? "Romain Malet — nature photography" : "Romain Malet — photographie de nature") + (l.prod.marge ? " · " + (EN ? l.prod.margeEn : l.prod.marge) : ""));
+        p.set(k + "[price_data][product_data][description]", (EN ? "Romain Malet — nature photography" : ES ? "Romain Malet — fotografía de naturaleza" : "Romain Malet — photographie de nature") + (l.prod.marge ? " · " + (EN ? l.prod.margeEn : ES ? l.prod.margeEs : l.prod.marge) : ""));
         if (l.image) p.set(k + "[price_data][product_data][images][0]", l.image);
       });
       const resume = lignes.map((l) => l.qty + " × " + (l.titre || l.photo) + " — " + l.prod.nom).join(" | ").slice(0, 490);
@@ -71,7 +71,7 @@ export default {
       if (lignes.some((l) => l.prod.livraison)) {
         PAYS_LIVRAISON.forEach((c, i) => p.set("shipping_address_collection[allowed_countries][" + i + "]", c));
         p.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-        p.set("shipping_options[0][shipping_rate_data][display_name]", EN ? "EU delivery included" : "Livraison incluse UE");
+        p.set("shipping_options[0][shipping_rate_data][display_name]", EN ? "EU delivery included" : ES ? "Envío incluido UE" : "Livraison incluse UE");
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(FRAIS_DE_PORT_EUR * 100)));
         p.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
       }
