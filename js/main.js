@@ -177,10 +177,11 @@ function preview(photo,o,opts,add){
   p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b></div><button type="button" class="vr">Voir en situation</button><div class="vc"><select class="vsel" aria-label="Format"></select><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
   var vs=p.querySelector(".vs"),vr=p.querySelector(".vr"),sc=false,rm=document.createElement("div");rm.className="rm";var ri=document.createElement("img");ri.alt=photo.t+" — mise en situation";ri.src=photo.src.replace("/assets/img/","/assets/img/situ/")+"?v=2";rm.appendChild(ri);
-  /* Mises en situation : A2 au mur du salon, A3 posé sur le meuble (cadre incliné). Cadre paysage ou portrait selon la photo. */
+  /* Mises en situation : A2 au mur du salon, A3 et A4 posés sur un meuble (cadre incliné). Cadre paysage ou portrait selon la photo. */
   var LND=photo.ar>=1,SIT={},MKS={
     a2:{f:"salon-cadre-",q:LND?[[37.52,25.325],[62.481,25.325],[62.481,49.506],[37.52,49.506]]:[[42.083,20.853],[57.762,20.853],[57.762,53.77],[42.083,53.77]]},
-    a3:{f:"meuble-cadre-",q:LND?[[42.98,37.197],[62.945,37.618],[60.874,59.355],[40.788,57.145]]:[[47.313,32.356],[58.456,32.392],[55.811,58.861],[44.606,57.598]]}};
+    a3:{f:"meuble-cadre-",q:LND?[[42.98,37.197],[62.945,37.618],[60.874,59.355],[40.788,57.145]]:[[47.313,32.356],[58.456,32.392],[55.811,58.861],[44.606,57.598]]},
+    a4:{f:"petit-meuble-cadre-",q:LND?[[45.008,45.814],[56.903,46.583],[55.722,59.043],[43.701,57.676]]:[[46.962,38.643],[55.495,38.991],[53.67,58.554],[44.969,57.577]]}};
   Object.keys(MKS).forEach(function(id){var m=MKS[id],el=document.createElement("div");el.className="rm mk";var bg=document.createElement("img");bg.alt="";bg.setAttribute("aria-hidden","true");bg.src="assets/img/mockup/"+m.f+(LND?"paysage":"portrait")+".jpg";var ins=document.createElement("div");ins.className="ins";var pi=document.createElement("img");pi.src=photo.src;pi.alt=photo.t+" — tirage "+id.toUpperCase()+" encadré, mise en situation";ins.appendChild(pi);el.appendChild(bg);el.appendChild(ins);el._q=m.q;el._i=ins;SIT[id]=el});
   /* place la photo dans l'ouverture du cadre (perspective) pour une largeur W */
   function place(el,W){var H=W*.75,q=el._q.map(function(c){return[c[0]*W/100,c[1]*H/100]}),D=function(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])},iw=(D(q[0],q[1])+D(q[3],q[2]))/2,ih=(D(q[0],q[3])+D(q[1],q[2]))/2,
