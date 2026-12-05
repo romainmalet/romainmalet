@@ -1086,4 +1086,9 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 
 #lx{top:8px;right:8px;width:64px;height:64px}#lx svg{width:52px;height:52px;stroke-width:.68}
 
-#lh{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:13px;color:#6e6e73;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s ease;z-index:32}#lh.on{opacity:1}#lh svg{width:22px;height:22px;animation:lhs 1.6s ease-in-out infinite}@keyframes lhs{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+#lh{position:absolute;top:14px;left:50%;width:150px;height:40px;margin-left:-75px;pointer-events:none;opacity:0;transition:opacity .5s ease;z-index:32;color:#141414}#lh.on{opacity:1}
+#lh .ld{position:absolute;top:13px;left:100px;width:14px;height:14px;border-radius:50%;background:rgba(20,20,20,.78);box-shadow:0 0 0 7px rgba(20,20,20,.08);animation:lhd 1.7s cubic-bezier(.45,0,.2,1) 2 both}
+#lh .ld:before{content:"";position:absolute;top:6px;left:14px;width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(20,20,20,.35),rgba(20,20,20,0))}
+#lh .lc{position:absolute;top:8px;left:14px;width:24px;height:24px;opacity:.7;animation:lhc 1.7s ease-in-out 2 both}
+@keyframes lhd{0%{transform:translateX(0);opacity:0}15%{opacity:1}75%{transform:translateX(-62px);opacity:1}100%{transform:translateX(-70px);opacity:0}}
+@keyframes lhc{0%,40%{opacity:0;transform:translateX(6px)}75%{opacity:.8;transform:translateX(0)}100%{opacity:0;transform:translateX(-4px)}}
