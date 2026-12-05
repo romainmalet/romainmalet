@@ -8,7 +8,7 @@ var cur;function items(){return [].filter.call(document.querySelectorAll(".ph"),
  var pre=new Image(),done=false;function go(){if(done)return;done=true;var r=li.getBoundingClientRect(),c=li.cloneNode(false);c.removeAttribute("id");c.setAttribute("aria-hidden","true");var o0=li.style.opacity||"1",t0=li.style.transform||"none";
   c.style.cssText="position:fixed;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;max-width:none;max-height:none;margin:0;pointer-events:none;z-index:31;transition:none;transform:"+t0+";opacity:"+o0;
   lb.appendChild(c);li.style.transition="none";li.style.transform="";li.style.opacity="";openAt(n);
-  var dur=450,ez="ease-in-out";
+  var dur=1100,ez="cubic-bezier(.45,0,.55,1)";
   c.animate([{opacity:+o0},{opacity:0}],{duration:dur,easing:ez,fill:"forwards"}).onfinish=function(){c.remove()};
   li.animate([{opacity:0},{opacity:1}],{duration:dur,easing:ez});
   var t=document.getElementById("lt");if(t)t.animate([{opacity:0},{opacity:1}],{duration:dur,easing:ez})}
