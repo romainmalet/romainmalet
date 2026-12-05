@@ -177,7 +177,9 @@ function preview(photo,o,opts,add){
   p.innerHTML='<button type="button" class="vx" aria-label="Fermer">×</button><div class="vs"><div class="vf"><img alt=""></div></div><div class="vb"><div class="vt"><b></b></div><button type="button" class="vr">Voir en situation</button><div class="vc"><select class="vsel" aria-label="Format"></select><button type="button" class="va" aria-label="Ajouter au panier" title="Ajouter au panier">'+BAG+'</button></div></div>';
   var im=p.querySelector("img"),vf=p.querySelector(".vf"),mt=mat(o,photo.ar);im.src=photo.src;im.dataset.zoom=photo.src.replace("/assets/img/","/assets/img/zoom/");im.alt=photo.t;p.querySelector("b").textContent=photo.t;
   var vs=p.querySelector(".vs"),vr=p.querySelector(".vr"),sc=false,rm=document.createElement("div");rm.className="rm";var ri=document.createElement("img");ri.alt=photo.t+" — mise en situation";ri.src=photo.src.replace("/assets/img/","/assets/img/situ/")+"?v=2";rm.appendChild(ri);
-  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));var vb=p.querySelector(".vb");if(sc){var ra=photo.ar>=1?1.5:2/3,rw=Math.round(Math.max(200,Math.min(aw,ah*ra)));rm.style.width=rw+"px";vb.style.width=rw+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";vb.style.width=w+"px";vf.style.padding=mt?(w*mt.p/100).toFixed(1)+"px":""}
+  /* Mise en situation A2 : salon avec cadre paysage ou portrait selon la photo */
+  var a2=document.createElement("div");a2.className="rm a2";var ab=document.createElement("img");ab.alt="";ab.setAttribute("aria-hidden","true");ab.src="assets/img/mockup/salon-cadre-"+(photo.ar>=1?"paysage":"portrait")+".jpg";var ai=document.createElement("div");ai.className="ins";ai.style.cssText=photo.ar>=1?"left:37.52%;top:25.325%;width:24.961%;height:24.181%":"left:42.083%;top:20.853%;width:15.679%;height:32.917%";var ap=document.createElement("img");ap.src=photo.src;ap.alt=photo.t+" — tirage A2 encadré, mise en situation";ai.appendChild(ap);a2.appendChild(ab);a2.appendChild(ai);
+  function fit(){var aw=innerWidth-(innerWidth<700?24:96),ah=innerHeight-150,k=mt?mt.k:1/photo.ar,w=Math.min(aw,ah/k,photo.nw/(mt?1-2*mt.p/100:1));var vb=p.querySelector(".vb");if(sc){var se=sitEl(),ra=se===a2?4/3:photo.ar>=1?1.5:2/3,rw=Math.round(Math.max(200,Math.min(aw,ah*ra)));se.style.width=rw+"px";vb.style.width=rw+"px";return}w=Math.max(120,Math.round(w));vf.style.width=w+"px";vb.style.width=w+"px";vf.style.padding=mt?(w*mt.p/100).toFixed(1)+"px":""}
   if(mt){vf.classList.add("mat")}
   var va=p.querySelector(".va"),sel=p.querySelector(".vsel"),buyOpts=opts.filter(function(x){return x.prix!=null});
   buyOpts.forEach(function(x,i){var e=document.createElement("option");e.value=i;e.textContent=((x.court||x.label).replace(/ × /g,"×")+" · "+eur(x.prix)).replace(/ /g,"\u00a0");sel.appendChild(e)});
@@ -187,11 +189,14 @@ function preview(photo,o,opts,add){
   p.addEventListener("click",function(e){if(e.target===p||e.target.classList.contains("vx")||e.target.classList.contains("vs"))close()});
   /* Panier : ajoute le format choisi dans la liste, puis retour à la galerie de la boutique */
   va.onclick=function(){add(buyOpts[+sel.value]);va.innerHTML=OK;setTimeout(close,700)};
-  vr.onclick=function(){sc=!sc;if(sc){vs.replaceChildren(rm);vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()};
-  var noSit=false;ri.onerror=function(){noSit=true;vr.style.display="none"};
-  function setFmt(){var x=buyOpts[+sel.value];mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&!noSit;vr.style.display=t?"":"none";if(!t&&sc){sc=false;vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
-  sel.onchange=setFmt;
-  setFmt();addEventListener("resize",fit);
+  function sitEl(){return buyOpts[+sel.value].id==="a2"?a2:rm}
+  function show(){if(sc){vs.replaceChildren(sitEl());vr.textContent="Voir la photo"}else{vs.replaceChildren(vf);vr.textContent="Voir en situation"}fit()}
+  vr.onclick=function(){sc=!sc;show()};
+  var noSit=false;ri.onerror=function(){noSit=true;setFmt()};
+  /* auto : en choisissant le A2, on passe directement à la mise en situation */
+  function setFmt(auto){var x=buyOpts[+sel.value],A=x.id==="a2";mt=mat(x,photo.ar);vf.classList.toggle("mat",!!mt);var t=x.type==="tirage"&&(A||!noSit);vr.style.display=t?"":"none";if(auto===true&&A)sc=true;if(!t)sc=false;show()}
+  sel.onchange=function(){setFmt(true)};
+  setFmt(true);addEventListener("resize",fit);
   document.addEventListener("keydown",key);document.body.appendChild(p);document.body.style.overflow="hidden";
 }
 function card(photo,opts,kind,desc){
