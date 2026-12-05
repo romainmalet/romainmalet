@@ -1110,3 +1110,4 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 #lb .st{position:relative}
 #lb .cap{display:block!important;height:0;margin:0!important;overflow:visible}
 #lb #lt{position:absolute;right:var(--m,24px);bottom:0;height:var(--m,24px);max-width:calc(100% - 2*var(--m,24px));display:flex;align-items:center;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0;color:#3a3a3c;font-size:min(13px,max(9.5px,calc(var(--m,24px)*.38)));letter-spacing:0;text-shadow:none}
+@media (pointer:coarse) and (max-height:500px){#lb{padding:12px 0 12px}#lx{top:4px;right:4px;width:48px;height:48px}#lx svg{width:26px!important;height:26px!important}}
