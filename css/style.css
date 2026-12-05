@@ -62,7 +62,7 @@ body.cp #cx{display:block}
 #cx p{margin:0 0 1.6em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:clamp(16px,1.35vw,19px);line-height:1.85;letter-spacing:.005em;color:#3a3a3d}
 #cx p:last-child{margin-bottom:0}
 @font-face{font-family:"Indie Flower";font-weight:400;font-display:swap;src:url("../assets/fonts/indie-flower.woff2") format("woff2")}
-#cx p{font-family:"Indie Flower","Licorice",cursive!important;font-weight:400!important;font-size:clamp(17px,1.35vw,20px)!important;line-height:1.75!important;letter-spacing:.01em!important;color:#2a2a2d!important;text-align:justify;hyphens:none;margin-bottom:1.15em!important}
+#cx p{font-family:"Indie Flower","Licorice",cursive!important;font-weight:400!important;font-size:clamp(17px,1.35vw,20px)!important;line-height:1.55!important;letter-spacing:.01em!important;color:#2a2a2d!important;text-align:justify;hyphens:none;margin-bottom:1.15em!important}
 @media (max-width:600px){#cx p{font-size:17px!important;text-align:left}}
 #cx{background:#ecebe7!important;padding:clamp(56px,8vw,120px) 20px clamp(64px,9vw,130px)!important}
 #cx .w{max-width:520px!important;background:#fff;padding:clamp(32px,4.4vw,56px) clamp(26px,4vw,52px);border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 50px -18px rgba(0,0,0,.22),inset 0 0 0 10px #fff,inset 0 0 0 11px rgba(0,0,0,.07)}
@@ -1076,3 +1076,6 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 @media (max-width:600px){#boutique .pg{grid-template-columns:minmax(0,1fr);gap:20px}#boutique .pc h3{font-size:16px}#boutique .pc select{font-size:14px;padding:.65em .8em}#boutique .pc .pr{font-size:17px}#boutique .pc .ft button{font-size:15px;padding:.65em 1.1em}#boutique .pc .bd{padding:14px;gap:12px}}
 /* Mobile : menu en légère transparence, comme la barre du haut */
 @media (max-width:800px){nav{background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:.5px solid rgba(255,255,255,.55);box-shadow:0 12px 40px rgba(0,0,0,.18)}}
+
+#hero h1{line-height:1.55!important}
+@media (max-width:600px){#hero h1{line-height:1.6!important}}
