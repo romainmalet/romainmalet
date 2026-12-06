@@ -7,14 +7,10 @@ try{var q=/[?&]lang=(fr|en|es)\b/.exec(location.search);if(q){L=q[1];localStorag
 window.L=L;document.documentElement.lang=L;
 window.setLang=function(l){try{localStorage.setItem("rm_lang",l)}catch(e){}try{var u=new URL(location.href);u.searchParams.delete("lang");if(u.href===location.href)location.reload();else location.replace(u.href)}catch(e){location.reload()}};
 
-/* Choix de la langue : petit menu FR / EN / ES à côté de l'icône Instagram */
-var NAMES={fr:"Français",en:"English",es:"Español"};
-function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgw"))return;var w=document.createElement("div");w.className="lgw";
-  w.innerHTML='<button type="button" class="lgb" aria-haspopup="true" aria-expanded="false">'+L.toUpperCase()+'</button><div class="lgm" role="menu">'+["fr","en","es"].map(function(k){return '<button type="button" role="menuitem" data-l="'+k+'" lang="'+k+'"'+(k===L?' aria-current="true"':'')+'>'+NAMES[k]+'</button>'}).join("")+'</div>';
-  w.querySelector(".lgb").setAttribute("aria-label",{fr:"Langue",en:"Language",es:"Idioma"}[L]);r.insertBefore(w,r.firstChild)}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lgb,.lgm [data-l]");[].forEach.call(document.querySelectorAll(".lgw.open"),function(o){if(!t||!o.contains(t)){o.classList.remove("open");o.querySelector(".lgb").setAttribute("aria-expanded","false")}});if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.dataset.l){if(t.dataset.l!==L)window.setLang(t.dataset.l);else t.closest(".lgw").classList.remove("open");return}var w=t.closest(".lgw"),o=!w.classList.contains("open");w.classList.toggle("open",o);t.setAttribute("aria-expanded",String(o))},true);
-document.addEventListener("keydown",function(e){if(e.key==="Escape")[].forEach.call(document.querySelectorAll(".lgw.open"),function(o){o.classList.remove("open")})});
+/* Choix de la langue : un bouton qui affiche la langue en cours ; chaque toucher passe à la suivante (FR → EN → ES → FR) */
+var ORD=["fr","en","es"],NX=ORD[(ORD.indexOf(L)+1)%3],NAMES={fr:"Version française",en:"English version",es:"Versión en español"};
+function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgb"))return;var bt=document.createElement("button");bt.type="button";bt.className="lgb";bt.textContent=L.toUpperCase();bt.setAttribute("aria-label",NAMES[NX]);bt.setAttribute("title",NAMES[NX]);r.insertBefore(bt,r.firstChild)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lgb");if(t){e.preventDefault();window.setLang(NX)}});
 addSwitch();
 window.T=function(s){return s};
 if(L==="fr")return;
