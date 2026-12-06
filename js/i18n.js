@@ -23,7 +23,7 @@ if(L==="fr")return;
 var DEN={
 /* Titre, menus, accueil */
 "Romain Malet — Photographe de nature et animalier | Pyrénées, Capcir":"Romain Malet — Nature and wildlife photographer | Pyrenees, Capcir",
-"Portfolio":"Portfolio","Boutique":"Shop","À propos":"About","Contact":"Contact","Menu":"Menu","Panier":"Cart","Rechercher":"Search","Fermer le filtre":"Clear filter","Accueil":"Home",
+"Portfolio":"Portfolio","Boutique":"Shop","À propos":"About","Contact":"Contact","Matériel":"Gear","Les outils qui m'accompagnent sur le terrain.":"The tools that come with me in the field.","Boîtiers":"Camera bodies","Objectifs":"Lenses","Trépieds & supports":"Tripods & supports","Accessoires":"Accessories","À compléter":"To be completed","Modèle et usage":"Model and use","Focale et usage":"Focal length and use","Menu":"Menu","Panier":"Cart","Rechercher":"Search","Fermer le filtre":"Clear filter","Accueil":"Home",
 "Animalier":"Wildlife","Montagne":"Mountains","Marin":"Sea","Astrophotographie":"Astrophotography","Urbain":"Urban",
 "Nature Photographie":"Nature Photography","Coucher de soleil sur les montagnes":"Sunset over the mountains",
 "Fermer":"Close","Précédente":"Previous","Suivante":"Next","Tous droits réservés":"All rights reserved","Faire défiler vers le bas":"Scroll down",
@@ -129,7 +129,7 @@ var DEN={
 };
 var DES={
 "Romain Malet — Photographe de nature et animalier | Pyrénées, Capcir":"Romain Malet — Fotógrafo de naturaleza y fauna | Pirineos, Capcir",
-"Portfolio":"Portafolio","Boutique":"Tienda","À propos":"Sobre mí","Contact":"Contacto","Menu":"Menú","Panier":"Carrito","Rechercher":"Buscar","Fermer le filtre":"Quitar el filtro","Accueil":"Inicio",
+"Portfolio":"Portafolio","Boutique":"Tienda","À propos":"Sobre mí","Contact":"Contacto","Matériel":"Equipo","Les outils qui m'accompagnent sur le terrain.":"Las herramientas que me acompañan sobre el terreno.","Boîtiers":"Cuerpos de cámara","Objectifs":"Objetivos","Trépieds & supports":"Trípodes y soportes","Accessoires":"Accesorios","À compléter":"Por completar","Modèle et usage":"Modelo y uso","Focale et usage":"Focal y uso","Menu":"Menú","Panier":"Carrito","Rechercher":"Buscar","Fermer le filtre":"Quitar el filtro","Accueil":"Inicio",
 "Animalier":"Fauna","Montagne":"Montaña","Marin":"Mar","Astrophotographie":"Astrofotografía","Urbain":"Urbano",
 "Nature Photographie":"Fotografía de Naturaleza","Coucher de soleil sur les montagnes":"Puesta de sol sobre las montañas",
 "Fermer":"Cerrar","Précédente":"Anterior","Suivante":"Siguiente","Tous droits réservés":"Todos los derechos reservados","Faire défiler vers le bas":"Desplazarse hacia abajo",

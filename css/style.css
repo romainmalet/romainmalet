@@ -1197,3 +1197,15 @@ body.ap #cx .fm{display:block!important}
 #contact{align-items:center!important}
 #contact .sn{position:absolute;left:50%;bottom:clamp(112px,19vh,180px);margin:0!important;padding:0!important;transform:translate(-50%,14px);opacity:0;transition:opacity 1.8s ease .6s,transform 1.8s ease .6s;z-index:2}
 #contact.v .sn{opacity:1;transform:translate(-50%,0)}
+body:not(.cp) #cx .mt{display:none!important}
+#cx .mt{box-sizing:border-box;max-width:min(960px,calc(100vw - 24px));margin:clamp(28px,4vw,48px) auto 0;background:#fff;padding:clamp(30px,4vw,56px) clamp(24px,4vw,56px);border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 50px -18px rgba(0,0,0,.22);color:#1d1d1f;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+#cx .mt h2{margin:0 0 .2em;font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.01em}
+#cx .mt .mi{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(15px,1.3vw,18px);line-height:1.6;color:#6e6e73}
+#cx .mt section{padding:clamp(20px,2.6vw,30px) 0;border-top:1px solid rgba(0,0,0,.09)}
+#cx .mt h3{margin:0 0 .8em;font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6e6e73}
+#cx .mt ul{list-style:none;margin:0;padding:0}
+#cx .mt li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:.55em 0}
+#cx .mt li b{font-weight:400;font-size:clamp(17px,1.5vw,21px)}
+#cx .mt li span{font-size:14px;color:#8a8a90}
+body.cp #cx{padding-bottom:clamp(96px,12vw,180px)!important}
+#cx .mt .mi{font-family:inherit!important}
