@@ -1257,3 +1257,5 @@ body.bq #boutique .nt{color:#d3d8d0!important;font-weight:300}
 /* Téléphone : les langues passent dans le menu (3 traits) pour libérer la barre */
 nav .nl{display:none}
 @media (max-width:800px){header .lgb{display:none}nav .nl{display:flex;gap:6px;margin-top:6px}nav .nl button{background:none;border:0;padding:6px 10px;margin-left:-10px;font:inherit;font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--fg);opacity:.45;cursor:pointer}nav .nl button:first-child{margin-left:-10px}nav .nl button.on{opacity:1;border-bottom:1.5px solid currentColor;border-radius:0}}
+/* Tablette, Boutique : marges gauche/droite = écart entre les photos (tout est équilibré) */
+@media (min-width:601px) and (max-width:1199px){body.bq #boutique{--eg:clamp(18px,2.2vw,26px);padding-left:var(--eg)!important;padding-right:var(--eg)!important}body.bq #boutique .pg{gap:var(--eg)!important}}
