@@ -352,3 +352,22 @@ function tg(){var h=window.innerHeight,p=Math.max(0,Math.min(1,(window.scrollY||
 function st(){var g=tg();cur+=(g-cur)*.14;if(Math.abs(g-cur)<.4)cur=g;c.style.setProperty("--fz",cur.toFixed(1)+"px");if(cur!==g)run=requestAnimationFrame(st);else run=0}
 function go(){if(!run)run=requestAnimationFrame(st)}
 window.addEventListener("scroll",go,{passive:true});window.addEventListener("resize",go);go()})();
+
+;(function(){/* Page Matériel : pluie fine sur la photo d'accueil (canvas léger, s'arrête hors écran) */
+var c=document.getElementById("contact"),ct=c&&c.querySelector(".ct.gm");if(!c||!ct)return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var cv=document.createElement("canvas");cv.id="rain";cv.setAttribute("aria-hidden","true");c.insertBefore(cv,ct);
+var x=cv.getContext("2d"),W=0,H=0,D=1,drops=[],raf=0,last=0;
+function mk(init){var s=.55+Math.random()*.9;return{x:Math.random()*(W+160)-80,y:init?Math.random()*H:-30-Math.random()*H*.3,l:(9+Math.random()*16)*s,v:(950+Math.random()*700)*s,a:.18+Math.random()*.32*s,w:.6+Math.random()*.5}}
+function size(){var r=c.getBoundingClientRect();W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));D=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);
+  var n=Math.max(60,Math.min(320,Math.round(W*H/6000)));while(drops.length<n)drops.push(mk(true));drops.length=n}
+function vis(){return document.body.classList.contains("cp")&&!document.hidden&&(window.scrollY||0)<innerHeight*1.05}
+var K=.2;/* inclinaison (vent léger) */
+function frame(t){raf=0;if(!vis()){x.clearRect(0,0,W,H);return}
+  var dt=Math.min(.05,(t-last)/1000||.016);last=t;x.clearRect(0,0,W,H);x.lineCap="round";
+  for(var i=0;i<drops.length;i++){var d=drops[i];d.y+=d.v*dt;d.x+=d.v*K*dt;if(d.y>H+30||d.x>W+80){drops[i]=d=mk(false);d.x=Math.random()*(W+160)-160}
+    x.strokeStyle="rgba(214,222,232,"+d.a.toFixed(3)+")";x.lineWidth=d.w;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*K,d.y-d.l);x.stroke()}
+  raf=requestAnimationFrame(frame)}
+function go(){if(vis()){if(!W||Math.abs(c.getBoundingClientRect().width-W)>2||Math.abs(c.getBoundingClientRect().height-H)>2)size();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}}
+addEventListener("resize",function(){W=0;go()});addEventListener("scroll",go,{passive:true});document.addEventListener("visibilitychange",go);
+new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:["class"]});setInterval(go,700);go()})();
