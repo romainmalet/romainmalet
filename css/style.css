@@ -1114,7 +1114,7 @@ body.ap #cx .w,body.ap #cx .mp{max-width:min(1280px,calc(100vw - 48px))!importan
 @media (max-width:600px){#hero h1{font-weight:300!important;font-size:min(37px,9.3vw)!important;--ls:.12em}}
 #lb #lt{display:none!important}
 #contact img{object-position:50% 72%!important}
-@media (max-width:600px){#contact img{object-position:50% 50%!important}#contact .ct{margin-top:40vh!important}}
+@media (max-width:600px){#contact img{object-position:50% 50%!important}}
 #contact:after{background:linear-gradient(rgba(34,35,38,.5),rgba(34,35,38,.5)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 45%)!important}
 #cx .mp,#cx .fm,#cx .sn{margin-top:clamp(56px,8vw,96px)!important}
 #contact img{filter:saturate(.82)}
@@ -1193,3 +1193,7 @@ body.ap #cx .fm{display:block!important}
 #contact .sn a[aria-label=YouTube]:hover{color:#ff0000}
 #contact .sn a[aria-label=Flickr]:hover .fa{fill:#0063dc}
 #contact .sn a[aria-label=Flickr]:hover .fb{fill:#ff0084}
+#contact .ct{display:block!important;height:auto!important;margin-top:0!important}
+#contact{align-items:center!important}
+#contact .sn{position:absolute;left:50%;bottom:clamp(72px,12vh,120px);margin:0!important;padding:0!important;transform:translate(-50%,14px);opacity:0;transition:opacity 1.8s ease .6s,transform 1.8s ease .6s;z-index:2}
+#contact.v .sn{opacity:1;transform:translate(-50%,0)}
