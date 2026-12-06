@@ -343,3 +343,9 @@ function fly(on){var sb=document.getElementById("sb");if(!sb||!q.animate||matchM
 q.onclick=function(e){e.stopPropagation();B.classList.remove("gq");fly(false);if(window.sh)window.sh();var sb=document.getElementById("sb");if(sb)sb.click()};
 window.addEventListener("scroll",up,{passive:true});window.addEventListener("resize",up);setInterval(up,500);up()})();
 
+
+;(function(){var c=document.getElementById("contact");if(!c)return;var cur=0,run=0;
+function tg(){var h=window.innerHeight,p=Math.max(0,Math.min(1,(window.scrollY||0)/(h*.7)));return p*p*(3-2*p)*h*.5}
+function st(){var g=tg();cur+=(g-cur)*.14;if(Math.abs(g-cur)<.4)cur=g;c.style.setProperty("--fz",cur.toFixed(1)+"px");if(cur!==g)run=requestAnimationFrame(st);else run=0}
+function go(){if(!run)run=requestAnimationFrame(st)}
+window.addEventListener("scroll",go,{passive:true});window.addEventListener("resize",go);go()})();
