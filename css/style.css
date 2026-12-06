@@ -1222,9 +1222,9 @@ body.ap #cx{background:linear-gradient(rgba(155,176,150,.76),rgba(155,176,150,.7
 #boutique .pc .im{background:#fff!important}
 #boutique .pc .im img{inset:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;border-radius:9px}
 body.ap,body.ap main,body.ap #cx{background:#9bb096!important}
-body:is(.ap,.cp) #contact{background:transparent!important}
-body:is(.ap,.cp) #contact{--fz:0px}
-body:is(.ap,.cp) #contact img,body:is(.ap,.cp) #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) calc(100% - var(--fz)*1.000),rgba(0,0,0,0.957) calc(100% - var(--fz)*0.875),rgba(0,0,0,0.844) calc(100% - var(--fz)*0.750),rgba(0,0,0,0.684) calc(100% - var(--fz)*0.625),rgba(0,0,0,0.500) calc(100% - var(--fz)*0.500),rgba(0,0,0,0.316) calc(100% - var(--fz)*0.375),rgba(0,0,0,0.156) calc(100% - var(--fz)*0.250),rgba(0,0,0,0.043) calc(100% - var(--fz)*0.125),rgba(0,0,0,0.000) calc(100% - var(--fz)*0.000));mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) calc(100% - var(--fz)*1.000),rgba(0,0,0,0.957) calc(100% - var(--fz)*0.875),rgba(0,0,0,0.844) calc(100% - var(--fz)*0.750),rgba(0,0,0,0.684) calc(100% - var(--fz)*0.625),rgba(0,0,0,0.500) calc(100% - var(--fz)*0.500),rgba(0,0,0,0.316) calc(100% - var(--fz)*0.375),rgba(0,0,0,0.156) calc(100% - var(--fz)*0.250),rgba(0,0,0,0.043) calc(100% - var(--fz)*0.125),rgba(0,0,0,0.000) calc(100% - var(--fz)*0.000))}
+body:is(.ap,.cp,.bq) #contact{background:transparent!important}
+body:is(.ap,.cp,.bq) #contact{--fz:0px}
+body:is(.ap,.cp,.bq) #contact img,body:is(.ap,.cp,.bq) #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) calc(100% - var(--fz)*1.000),rgba(0,0,0,0.957) calc(100% - var(--fz)*0.875),rgba(0,0,0,0.844) calc(100% - var(--fz)*0.750),rgba(0,0,0,0.684) calc(100% - var(--fz)*0.625),rgba(0,0,0,0.500) calc(100% - var(--fz)*0.500),rgba(0,0,0,0.316) calc(100% - var(--fz)*0.375),rgba(0,0,0,0.156) calc(100% - var(--fz)*0.250),rgba(0,0,0,0.043) calc(100% - var(--fz)*0.125),rgba(0,0,0,0.000) calc(100% - var(--fz)*0.000));mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,1.000) calc(100% - var(--fz)*1.000),rgba(0,0,0,0.957) calc(100% - var(--fz)*0.875),rgba(0,0,0,0.844) calc(100% - var(--fz)*0.750),rgba(0,0,0,0.684) calc(100% - var(--fz)*0.625),rgba(0,0,0,0.500) calc(100% - var(--fz)*0.500),rgba(0,0,0,0.316) calc(100% - var(--fz)*0.375),rgba(0,0,0,0.156) calc(100% - var(--fz)*0.250),rgba(0,0,0,0.043) calc(100% - var(--fz)*0.125),rgba(0,0,0,0.000) calc(100% - var(--fz)*0.000))}
 /* Page Matériel : grande photo d'accueil avec titre manuscrit, comme À propos */
 body:not(.cp) #contact .gm{display:none!important}
 body.cp #contact img:not(.gm),body.cp #contact .ct:not(.gm){display:none!important}
@@ -1233,3 +1233,12 @@ body.cp main{padding-top:0!important}
 body.cp #contact img.gm{object-position:50% 50%!important;filter:none}
 body.cp #contact:after{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 45%)!important}
 body.cp #cx{padding-top:clamp(80px,10vw,144px)!important}
+
+/* Boutique : grande photo d'accueil « Mes tirages d'art », comme Matériel */
+body:not(.bq) #contact .gb{display:none!important}
+body.bq #contact img:not(.gb),body.bq #contact .ct:not(.gb){display:none!important}
+body.bq #contact{display:flex!important;height:100vh;height:100svh;scroll-margin-top:0}
+body.bq #contact img.gb{object-position:50% 50%!important;filter:none}
+body.bq #contact:after{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 45%)!important}
+body.bq #boutique{padding-top:clamp(80px,10vw,144px)!important}
+body.bq:not(.scr) header{background:#fff!important}
