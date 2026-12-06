@@ -1250,3 +1250,5 @@ body:is(.ap,.cp,.bq) #contact{height:100vh!important;height:100lvh!important;box
 body:is(.ap,.cp,.bq) #contact .sn{bottom:calc(clamp(112px,19vh,180px) + 100lvh - 100svh)!important}
 /* Menu du bas : blanc plein sur toutes les pages, comme dans le portfolio (il ne devient transparent qu'en remontant) */
 body:is(.ap,.cp,.bq) header.bt{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Marge de fin de page Matériel et Boutique = celle de À propos */
+body.cp #cx,body.bq #boutique{padding-bottom:clamp(128px,18vw,260px)!important}
