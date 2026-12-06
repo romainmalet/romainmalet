@@ -1248,3 +1248,5 @@ body.cp #rain{display:block;-webkit-mask-image:linear-gradient(180deg,#000 0,rgb
 /* iPad / iPhone : la grande photo couvre toute la fenêtre même quand la barre Safari se replie (lvh), sans bande verte en bas ; le contenu reste calé sur la hauteur « barre visible » (svh) */
 body:is(.ap,.cp,.bq) #contact{height:100vh!important;height:100lvh!important;box-sizing:border-box;padding-bottom:calc(100lvh - 100svh)}
 body:is(.ap,.cp,.bq) #contact .sn{bottom:calc(clamp(112px,19vh,180px) + 100lvh - 100svh)!important}
+/* Menu du bas : blanc plein sur toutes les pages, comme dans le portfolio (il ne devient transparent qu'en remontant) */
+body:is(.ap,.cp,.bq) header.bt{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
