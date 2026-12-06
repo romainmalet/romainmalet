@@ -242,12 +242,15 @@ function render(){
 }
 function open(focusId){
   b.classList.remove("cp","ap","pf","scr","hid","atb","sr");b.classList.add("bq");window.__pf=false;
-  var c=document.getElementById("contact");if(c)c.classList.remove("v");
+  var c=document.getElementById("contact");if(c){c.classList.remove("v");setTimeout(function(){c.classList.add("v")},60)}
   var n=document.getElementById("n"),bg=document.getElementById("b");if(n)n.classList.remove("open");if(bg)bg.classList.remove("open");
   if(!v.firstChild)render();
   try{history.replaceState(null,"","#boutique")}catch(x){}
   if(focusId){var e=v.querySelector('.pc[data-id="'+focusId+'"]');if(e){v.querySelectorAll(".pc.hl").forEach(function(x){x.classList.remove("hl")});e.classList.add("hl");setTimeout(function(){var y=e.getBoundingClientRect().top+(window.scrollY||0)-110;window.scrollTo({top:y,behavior:"smooth"})},80);setTimeout(function(){e.classList.remove("hl")},3500);return}}
   window.scrollTo(0,0);
+  if(!focusId&&!window.__bqInit){window.__bqInit=1;var z=function(){if(b.classList.contains("bq")&&!window.__bqTouched&&(window.scrollY||0)>0)window.scrollTo(0,0)};
+    addEventListener("wheel",function(){window.__bqTouched=1},{once:true,passive:true});addEventListener("touchstart",function(){window.__bqTouched=1},{once:true,passive:true});
+    [0,150,500,1200].forEach(function(t){setTimeout(z,t)});addEventListener("load",function(){setTimeout(z,0);setTimeout(z,300)},{once:true})}
 }
 window.openShop=open;
 window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(a.id==="ig"){e.preventDefault();e.stopPropagation();openCart();return}var h=a.getAttribute("href");
@@ -293,7 +296,7 @@ new MutationObserver(function(){var lb=document.getElementById("lb");if(lb&&!lb.
 var d=document.createElement("button");d.type="button";d.id="sd";d.setAttribute("aria-label","Faire défiler vers le bas");
 d.innerHTML='<i class="rp"></i><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M5 14l7 7 7-7"/></svg>';
 document.body.appendChild(d);
-function upd(){var b=document.body,on=!(b.classList.contains("bq")||b.classList.contains("sr"));
+function upd(){var b=document.body,on=!b.classList.contains("sr");
   var o=on?Math.max(0,1-scrollY/(innerHeight*.22)):0;d.style.opacity=o;d.style.visibility=o>0.01?"visible":"hidden";d.style.pointerEvents=o>0.3?"auto":"none"}
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);addEventListener("hashchange",function(){setTimeout(upd,60)});
 new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:["class"]});
