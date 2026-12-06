@@ -318,10 +318,10 @@ tick()
 })();
 
 ;(function(){/* Page À propos : la citation s'écrit lettre par lettre, comme à la main */
-var h=document.querySelector("#contact h2");if(!h)return;
+[].forEach.call(document.querySelectorAll("#contact h2"),function(h){
 h.setAttribute("aria-label",[].map.call(h.children,function(x){return x.textContent}).join(" "));
 var n=0;[].forEach.call(h.children,function(sp){var t=sp.textContent;sp.textContent="";sp.setAttribute("aria-hidden","true");
-  Array.from(t).forEach(function(ch){var l=document.createElement("span");l.className="l";l.style.setProperty("--i",n++);l.textContent=ch;sp.appendChild(l)})})
+  Array.from(t).forEach(function(ch){var l=document.createElement("span");l.className="l";l.style.setProperty("--i",n++);l.textContent=ch;sp.appendChild(l)})})})
 })();
 ;(function(){window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#n a");if(!a)return;setTimeout(function(){var n=document.getElementById("n"),bg=document.getElementById("b");if(n)n.classList.remove("open");if(bg)bg.classList.remove("open")},0)},true)})();
 ;(function(){/* Loupe flottante en verre, en haut à droite, pendant le défilement de la galerie : remplace la loupe de la barre, comme le panier en bas à droite */
