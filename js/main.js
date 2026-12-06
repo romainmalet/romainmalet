@@ -34,12 +34,12 @@ fit();window.addEventListener("resize",fit);window.addEventListener("orientation
 ;
 (function(){var b=document.body,c=document.getElementById("contact");
 function on(k){b.classList.remove("cp","ap");b.classList.add(k);window.__pf=false;b.classList.remove("pf","scr","hid","atb");window.scrollTo(0,0);c.classList.remove("v");setTimeout(function(){c.classList.add("v");if(k==="ap"&&window.__capmap)window.__capmap()},60)}
-function off(){try{if(location.hash==="#contact"||location.hash==="#apropos")history.replaceState(null,"",location.pathname+location.search)}catch(x){}b.classList.remove("cp","ap");c.classList.remove("v");window.__pf=false}
+function off(){try{if(location.hash==="#contact"||location.hash==="#materiel"||location.hash==="#apropos")history.replaceState(null,"",location.pathname+location.search)}catch(x){}b.classList.remove("cp","ap");c.classList.remove("v");window.__pf=false}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute("href");
-if(h==="#apropos"){e.preventDefault();e.stopImmediatePropagation();on("ap");try{history.replaceState(null,"",h)}catch(x){}
+if(h==="#materiel"||h==="#apropos"){e.preventDefault();e.stopImmediatePropagation();on(h==="#materiel"?"cp":"ap");try{history.replaceState(null,"",h)}catch(x){}
 var n=document.getElementById("n");if(n)n.classList.remove("o");b.classList.remove("no","open","mo")}
 else if((b.classList.contains("cp")||b.classList.contains("ap"))&&(h==="#portfolio"||h==="#top"||h==="#"||h==="#boutique")){off();try{if(h==="#portfolio"||h==="#top")history.replaceState(null,"",h)}catch(x){}}},true);
-if(location.hash==="#contact"){try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}else if(location.hash==="#apropos")on("ap")})()
+if(location.hash==="#contact"){try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}else if(location.hash==="#materiel")on("cp");else if(location.hash==="#apropos")on("ap")})()
 ;
 (function(){var f=document.getElementById("cform");if(!f)return;
 /* Adresse qui reçoit les messages : à modifier ici */
