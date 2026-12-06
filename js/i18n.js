@@ -14,7 +14,7 @@ window.setLang=function(l){try{localStorage.setItem("rm_lang",l);sessionStorage.
 
 /* Choix de la langue : un bouton qui affiche la langue en cours ; chaque toucher passe à la suivante (FR → EN → ES → FR) */
 var ORD=["fr","en","es"],NX=ORD[(ORD.indexOf(L)+1)%3],NAMES={fr:"Version française",en:"English version",es:"Versión en español"};
-function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgb"))return;var bt=document.createElement("button");bt.type="button";bt.className="lgb";bt.textContent=L.toUpperCase();bt.setAttribute("aria-label",NAMES[NX]);bt.setAttribute("title",NAMES[NX]);r.insertBefore(bt,r.firstChild)}
+function addSwitch(){var r=document.querySelector("header .right");if(!r||r.querySelector(".lgb"))return;var bt=document.createElement("button");bt.type="button";bt.className="lgb";bt.textContent=L.toUpperCase();bt.setAttribute("aria-label",NAMES[NX]);bt.setAttribute("title",NAMES[NX]);r.insertBefore(bt,r.firstChild);var nv=document.getElementById("n");if(nv&&!nv.querySelector(".nl")){var d=document.createElement("div");d.className="nl";ORD.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c.toUpperCase();b.setAttribute("aria-label",NAMES[c]);if(c===L)b.className="on";b.onclick=function(e){e.stopPropagation();if(c!==L)window.setLang(c)};d.appendChild(b)});nv.appendChild(d)}}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".lgb");if(t){e.preventDefault();window.setLang(NX)}});
 addSwitch();
 window.T=function(s){return s};
