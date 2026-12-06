@@ -1252,3 +1252,6 @@ body:is(.ap,.cp,.bq) #contact .sn{bottom:calc(clamp(112px,19vh,180px) + 100lvh -
 body:is(.ap,.cp,.bq) header.bt{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Marge de fin de page Matériel et Boutique = celle de À propos */
 body.cp #cx,body.bq #boutique{padding-bottom:clamp(128px,18vw,260px)!important}
+/* Boutique : mentions de paiement en bas de page, bien plus claires sur le fond vert */
+body.bq #boutique .nt{color:#f7f9f6!important;font-weight:400}
+body.bq #boutique .nt a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
