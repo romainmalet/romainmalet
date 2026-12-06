@@ -1195,5 +1195,5 @@ body.ap #cx .fm{display:block!important}
 #contact .sn a[aria-label=Flickr]:hover .fb{fill:#ff0084}
 #contact .ct{display:block!important;height:auto!important;margin-top:0!important}
 #contact{align-items:center!important}
-#contact .sn{position:absolute;left:50%;bottom:clamp(72px,12vh,120px);margin:0!important;padding:0!important;transform:translate(-50%,14px);opacity:0;transition:opacity 1.8s ease .6s,transform 1.8s ease .6s;z-index:2}
+#contact .sn{position:absolute;left:50%;bottom:clamp(112px,19vh,180px);margin:0!important;padding:0!important;transform:translate(-50%,14px);opacity:0;transition:opacity 1.8s ease .6s,transform 1.8s ease .6s;z-index:2}
 #contact.v .sn{opacity:1;transform:translate(-50%,0)}
