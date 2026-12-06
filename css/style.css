@@ -1261,3 +1261,6 @@ nav .nl{display:none}
 @media (min-width:601px) and (max-width:1199px){body.bq #boutique{--eg:clamp(18px,2.2vw,26px);padding-left:var(--eg)!important;padding-right:var(--eg)!important}body.bq #boutique .pg{gap:var(--eg)!important}}
 /* Tablette, Matériel : marges gauche/droite = écart entre les cartes */
 @media (min-width:601px) and (max-width:1199px){body.cp #cx{--eg:clamp(18px,2.2vw,26px);padding-left:var(--eg)!important;padding-right:var(--eg)!important}body.cp #cx .mt .pg{gap:var(--eg)!important}}
+/* Titres des grandes photos Matériel et Boutique : plus gros (téléphone et iPad) */
+#contact .ct:is(.gm,.gb) h2{font-size:clamp(46px,13.2vw,64px)!important;line-height:1.02!important}
+@media (min-width:601px){#contact .ct:is(.gm,.gb) h2{font-size:clamp(56px,7vw,112px)!important}}
