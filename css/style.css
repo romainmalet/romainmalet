@@ -1178,3 +1178,18 @@ body.atb #ig{transition:bottom .45s ease 0s,transform .5s cubic-bezier(.32,.72,0
 #cx .sr .ocx{font-size:clamp(30px,2.8vw,36px);margin-top:-2px}
 @media (min-width:821px){#cx .w>.sr{gap:clamp(14px,1.6vw,20px)!important}}
 @media (max-width:820px){#cx .sr{flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(22px,6vw,40px)!important}}
+
+/* À propos : formulaire de contact sous la biographie */
+body.ap #cx .fm{display:block!important}
+/* À propos : réseaux sociaux sur la grande photo, entre la citation et le bas de la photo */
+#contact .ct{display:flex;flex-direction:column;align-items:center;height:calc(100% - 40vh);box-sizing:border-box}
+#contact .sn{margin:auto 0;padding-bottom:clamp(8px,2vh,24px);display:flex;justify-content:center;align-items:center;gap:clamp(36px,6vw,64px)}
+#contact .sn a{color:rgba(255,255,255,.9);display:block;width:30px;height:30px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .2s,transform .2s}
+#contact .sn a:hover{transform:translateY(-2px)}
+#contact .sn svg{width:100%;height:100%;display:block}
+#contact .sn a svg,#contact .sn a svg *{transition:fill .25s,stroke .25s,color .25s}
+#contact .sn a[aria-label=Instagram]:hover svg>rect,#contact .sn a[aria-label=Instagram]:hover svg>circle:nth-of-type(1){stroke:url(#sng)}
+#contact .sn a[aria-label=Instagram]:hover svg>circle:nth-of-type(2){fill:#d62976}
+#contact .sn a[aria-label=YouTube]:hover{color:#ff0000}
+#contact .sn a[aria-label=Flickr]:hover .fa{fill:#0063dc}
+#contact .sn a[aria-label=Flickr]:hover .fb{fill:#ff0084}
