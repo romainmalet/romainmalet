@@ -1231,7 +1231,7 @@ body.cp #contact img:not(.gm),body.cp #contact .ct:not(.gm){display:none!importa
 body.cp #contact{display:flex!important;height:100vh;height:100svh;scroll-margin-top:0}
 body.cp main{padding-top:0!important}
 body.cp #contact img.gm{object-position:50% 50%!important;filter:none}
-body.cp #contact:after{background:none!important}
+body.cp #contact:after{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25))!important}
 body.cp #cx{padding-top:clamp(80px,10vw,144px)!important}
 
 /* Boutique : grande photo d'accueil « Mes tirages d'art », comme Matériel */
