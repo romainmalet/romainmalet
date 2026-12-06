@@ -1221,3 +1221,6 @@ body.bq #boutique .bi,body.cp #cx .mt .mi{color:#2f3a2c!important}
 body.ap #cx{background:linear-gradient(rgba(155,176,150,.76),rgba(155,176,150,.76)),url(../assets/img/fond-relief-tuile.jpg) 0 0/1600px 832px repeat scroll #9bb096!important}
 #boutique .pc .im{background:#fff!important}
 #boutique .pc .im img{inset:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;border-radius:9px}
+body.ap main{background:linear-gradient(rgba(155,176,150,.76),rgba(155,176,150,.76)),url(../assets/img/fond-relief-tuile.jpg) 0 0/1600px 832px repeat scroll #9bb096!important}
+body.ap #cx,body.ap #contact{background:transparent!important}
+body.ap #contact img,body.ap #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)}
