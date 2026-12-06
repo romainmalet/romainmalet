@@ -1253,8 +1253,7 @@ body:is(.ap,.cp,.bq) header.bt{background:#fff!important;-webkit-backdrop-filter
 /* Marge de fin de page Matériel et Boutique = celle de À propos */
 body.cp #cx,body.bq #boutique{padding-bottom:clamp(128px,18vw,260px)!important}
 /* Boutique : mentions de paiement en bas de page, bien plus claires sur le fond vert */
-body.bq #boutique .nt{color:#f7f9f6!important;font-weight:400}
-body.bq #boutique .nt a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
+body.bq #boutique .nt{color:#d3d8d0!important;font-weight:300}
 /* Téléphone : les langues passent dans le menu (3 traits) pour libérer la barre */
 nav .nl{display:none}
 @media (max-width:800px){header .lgb{display:none}nav .nl{display:flex;gap:6px;margin-top:6px}nav .nl button{background:none;border:0;padding:6px 10px;margin-left:-10px;font:inherit;font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--fg);opacity:.45;cursor:pointer}nav .nl button:first-child{margin-left:-10px}nav .nl button.on{opacity:1;border-bottom:1.5px solid currentColor;border-radius:0}}
