@@ -1224,6 +1224,5 @@ body.ap #cx{background:linear-gradient(rgba(155,176,150,.76),rgba(155,176,150,.7
 body.ap main{background:linear-gradient(rgba(155,176,150,.76),rgba(155,176,150,.76)),url(../assets/img/fond-relief-tuile.jpg) 0 0/1600px 832px repeat scroll #9bb096!important}
 body.ap #cx,body.ap #contact{background:transparent!important}
 body.ap #contact img,body.ap #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)}
-body.ap #contact{height:calc(100vh + 32vh)!important;height:calc(100svh + 32vh)!important;box-sizing:border-box;padding-bottom:32vh}
-body.ap #contact .sn{bottom:calc(clamp(112px,19vh,180px) + 32vh)!important}
-body.ap #contact img,body.ap #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 32vh),rgba(0,0,0,.6) calc(100% - 14vh),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 32vh),rgba(0,0,0,.6) calc(100% - 14vh),transparent 100%)}
+body.ap #contact{--fz:0px}
+body.ap #contact img,body.ap #contact:after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--fz)),rgba(0,0,0,.55) calc(100% - var(--fz)*.45),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - var(--fz)),rgba(0,0,0,.55) calc(100% - var(--fz)*.45),transparent 100%)}
