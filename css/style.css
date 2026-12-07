@@ -1286,3 +1286,14 @@ header:not(.bt) .cart svg{transition:width .5s cubic-bezier(.32,.72,0,1),height 
 #contact h2 span.l{will-change:clip-path}
 #contact.v h2 span.l{animation-duration:.38s!important;animation-delay:calc(var(--i) * 38ms + .35s)!important}
 #contact .sn{transition:opacity 1.1s ease .3s,transform 1.1s ease .3s!important}
+/* Barre du haut : le rétrécissement passe par transform (carte graphique) au lieu de changer les tailles de texte et d'icônes, donc fluide sur téléphone */
+body:is(.scr,:not(.scr)) header:not(.bt){transition:transform 1.1s cubic-bezier(.25,.1,.25,1),opacity 1.1s ease,height .8s cubic-bezier(.32,.72,0,1)!important}
+body:is(.scr,:not(.scr)) header:not(.bt) .logo{font-size:24px!important;transform-origin:0 50%;transition:transform .8s cubic-bezier(.32,.72,0,1)!important}
+body.scr header:not(.bt) .logo{transform:scale(.7083)}
+body:is(.scr,:not(.scr)) header:not(.bt) .links a{font-size:15px!important;height:36px!important;transition:transform .8s cubic-bezier(.32,.72,0,1),color .2s!important}
+body.scr header:not(.bt) .links a{transform:scale(.9)}
+body:is(.scr,:not(.scr)) header:not(.bt) .sw .cart{width:36px!important;height:36px!important;transition:transform .8s cubic-bezier(.32,.72,0,1)!important}
+body.scr header:not(.bt) .sw .cart{transform:scale(.944)}
+body:is(.scr,:not(.scr)) header:not(.bt) .right>a.cart{width:44px!important;height:44px!important;transform-origin:100% 50%;transition:transform .8s cubic-bezier(.32,.72,0,1)!important}
+body:is(.scr,:not(.scr)) header:not(.bt) .right>a.cart svg{width:30px!important;height:30px!important;transition:none!important}
+body.scr header:not(.bt) .right>a.cart{transform:scale(.7727)}
