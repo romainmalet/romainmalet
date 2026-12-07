@@ -1264,3 +1264,5 @@ nav .nl{display:none}
 /* Titres des grandes photos Matériel et Boutique : plus gros (téléphone et iPad) */
 #contact .ct h2{font-size:clamp(46px,13.2vw,64px)!important;line-height:1.02!important}
 @media (min-width:601px){#contact .ct h2{font-size:clamp(56px,7vw,112px)!important}}
+/* Mobile : la loupe flottante de la galerie est collée plus à droite, marge droite = marge au-dessus (sous la barre, 14px) */
+@media (max-width:600px){#iq{right:14px}}
