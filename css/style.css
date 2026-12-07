@@ -1266,3 +1266,14 @@ nav .nl{display:none}
 @media (min-width:601px){#contact .ct h2{font-size:clamp(56px,7vw,112px)!important}}
 /* Mobile : la loupe flottante de la galerie est collée plus à droite, marge droite = marge au-dessus (sous la barre, 14px) */
 @media (max-width:600px){#iq{right:14px}}
+/* Fondu photo -> fond vert : calque vert déplacé par le GPU (transform), au lieu d'un masque recalculé à chaque image */
+body:is(.ap,.cp,.bq) #contact img,body:is(.ap,.cp,.bq) #contact:after,body.cp #rain{-webkit-mask-image:none!important;mask-image:none!important}
+body.cp #rain{z-index:0!important}
+#contact .fd{display:none;position:absolute;left:0;right:0;bottom:0;height:50vh;z-index:1;pointer-events:none;transform-origin:50% 100%;transform:scaleY(0);will-change:transform;background:linear-gradient(180deg,rgba(155,176,150,0.000) 0%,rgba(155,176,150,0.043) 12%,rgba(155,176,150,0.156) 25%,rgba(155,176,150,0.316) 38%,rgba(155,176,150,0.500) 50%,rgba(155,176,150,0.684) 62%,rgba(155,176,150,0.844) 75%,rgba(155,176,150,0.957) 88%,rgba(155,176,150,1.000) 100%)}
+body:is(.ap,.cp,.bq) #contact .fd{display:block}
+/* barre qui rétrécit / grandit : animation plus courte, donc plus fluide */
+header:not(.bt){transition:transform 1.1s cubic-bezier(.25,.1,.25,1),opacity 1.1s ease,height .5s cubic-bezier(.32,.72,0,1)!important}
+header:not(.bt) .logo{transition:font-size .5s cubic-bezier(.32,.72,0,1)!important}
+header:not(.bt) .links a{transition:font-size .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1),color .2s!important}
+header:not(.bt) .cart{transition:width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1)!important}
+header:not(.bt) .cart svg{transition:width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1)!important}
