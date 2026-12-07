@@ -1277,3 +1277,6 @@ header:not(.bt) .logo{transition:font-size .5s cubic-bezier(.32,.72,0,1)!importa
 header:not(.bt) .links a{transition:font-size .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1),color .2s!important}
 header:not(.bt) .cart{transition:width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1)!important}
 header:not(.bt) .cart svg{transition:width .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1)!important}
+/* Trait d'union de la police manuscrite : le glyphe d'origine est un gros bloc, on le remplace par un trait fin légèrement incliné */
+#contact h2 span.l.h{display:inline-block;position:relative;width:.3em;height:.8em;color:transparent;text-shadow:none;vertical-align:baseline}
+#contact h2 span.l.h:after{content:"";position:absolute;left:.02em;right:.02em;top:.44em;border-top:.032em solid #fff;border-radius:2px;transform:rotate(-7deg);filter:drop-shadow(0 1px 8px rgba(0,0,0,.45))}
