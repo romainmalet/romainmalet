@@ -1299,3 +1299,5 @@ body:is(.scr,:not(.scr)) header:not(.bt) .right>a.cart svg{width:30px!important;
 body.scr header:not(.bt) .right>a.cart{transform:scale(.7727)}
 /* Ordinateur, Matériel : 3 vignettes par ligne sur toute la largeur de la page */
 @media (min-width:1200px){body.cp #cx{--eg:clamp(24px,2.2vw,40px);padding-left:clamp(32px,4vw,72px)!important;padding-right:clamp(32px,4vw,72px)!important}body.cp #cx .mt{max-width:none!important;width:100%}body.cp #cx .mt .pg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--eg)!important}}
+/* Ordinateur, Boutique : 3 photos par ligne sur toute la largeur, comme Matériel */
+@media (min-width:1200px){body.bq #boutique{--eg:clamp(24px,2.2vw,40px);padding-left:clamp(32px,4vw,72px)!important;padding-right:clamp(32px,4vw,72px)!important}body.bq #boutique .bw{max-width:none!important;width:100%}body.bq #boutique .pg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--eg)!important}}
